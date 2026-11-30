@@ -1,0 +1,19 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/VoltCurve.Afterburner/VoltCurve.Afterburner.csproj" />
+    <Project Path="src/VoltCurve.App/VoltCurve.App.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="src/VoltCurve.Cli/VoltCurve.Cli.csproj" />
+    <Project Path="src/VoltCurve.Core/VoltCurve.Core.csproj" />
+    <Project Path="src/VoltCurve.Hardware/VoltCurve.Hardware.csproj" />
+    <Project Path="src/VoltCurve.Optimization/VoltCurve.Optimization.csproj" />
+    <Project Path="src/VoltCurve.Stress/VoltCurve.Stress.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/VoltCurve.Afterburner.Tests/VoltCurve.Afterburner.Tests.csproj" />
+    <Project Path="tests/VoltCurve.Hardware.Tests/VoltCurve.Hardware.Tests.csproj" />
+    <Project Path="tests/VoltCurve.Optimization.Tests/VoltCurve.Optimization.Tests.csproj" />
+    <Project Path="tests/VoltCurve.Stress.Tests/VoltCurve.Stress.Tests.csproj" />
+  </Folder>
+</Solution>

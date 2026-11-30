@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <!-- Shell -->
+  <data name="AppTitle" xml:space="preserve"><value>VoltCurve</value></data>
+  <data name="AppTitleBar.Title" xml:space="preserve"><value>VoltCurve</value></data>
+  <data name="NavOverview.Content" xml:space="preserve"><value>Resumen</value></data>
+  <data name="NavOptimize.Content" xml:space="preserve"><value>Optimizar</value></data>
+  <data name="NavResults.Content" xml:space="preserve"><value>Resultados</value></data>
+  <data name="NavSettings.Content" xml:space="preserve"><value>Ajustes</value></data>
+
+  <!-- Chart -->
+  <data name="Chart_VoltageAxis" xml:space="preserve"><value>Voltaje (mV)</value></data>
+  <data name="Chart_FrequencyAxis" xml:space="preserve"><value>Frecuencia (MHz)</value></data>
+  <data name="Chart_Stock" xml:space="preserve"><value>Fábrica</value></data>
+  <data name="Chart_Current" xml:space="preserve"><value>Actual</value></data>
+  <data name="Chart_Now" xml:space="preserve"><value>Punto de trabajo</value></data>
+  <data name="Chart_Measured" xml:space="preserve"><value>Estable medido</value></data>
+  <data name="Chart_MaxStable" xml:space="preserve"><value>Máximo estable</value></data>
+  <data name="Chart_Passed" xml:space="preserve"><value>Aprobada</value></data>
+  <data name="Chart_Failed" xml:space="preserve"><value>Fallida</value></data>
+  <data name="Chart_Testing" xml:space="preserve"><value>En prueba</value></data>
+  <data name="Chart_Cap" xml:space="preserve"><value>Punto límite</value></data>
+
+  <!-- Formatting -->
+  <data name="Duration_Seconds" xml:space="preserve"><value>{0} s</value></data>
+  <data name="Duration_MinSec" xml:space="preserve"><value>{0} min {1} s</value></data>
+  <data name="Duration_HourMin" xml:space="preserve"><value>{0} h {1} min</value></data>
+  <data name="Limit_None" xml:space="preserve"><value>Ninguno</value></data>
+  <data name="Limit_GpuIdle" xml:space="preserve"><value>Reposo</value></data>
+  <data name="Limit_ApplicationClocks" xml:space="preserve"><value>Relojes de aplicación</value></data>
+  <data name="Limit_SwPowerCap" xml:space="preserve"><value>Límite de potencia</value></data>
+  <data name="Limit_HwSlowdown" xml:space="preserve"><value>Baja por hardware</value></data>
+  <data name="Limit_SyncBoost" xml:space="preserve"><value>Sync boost</value></data>
+  <data name="Limit_SwThermalSlowdown" xml:space="preserve"><value>Límite térmico</value></data>
+  <data name="Limit_HwThermalSlowdown" xml:space="preserve"><value>Límite térmico de hardware</value></data>
+  <data name="Limit_HwPowerBrakeSlowdown" xml:space="preserve"><value>Freno de potencia</value></data>
+  <data name="Limit_DisplayClock" xml:space="preserve"><value>Reloj de pantalla</value></data>
+  <data name="Limit_Other" xml:space="preserve"><value>Otro ({0})</value></data>
+
+  <!-- Telemetry tiles -->
+  <data name="Tile_Clock" xml:space="preserve"><value>Reloj de gráficos</value></data>
+  <data name="Tile_Voltage" xml:space="preserve"><value>Voltaje</value></data>
+  <data name="Tile_Power" xml:space="preserve"><value>Potencia</value></data>
+  <data name="Tile_Temperature" xml:space="preserve"><value>Temperatura</value></data>
+  <data name="Tile_Utilization" xml:space="preserve"><value>Uso</value></data>
+  <data name="Tile_Limits" xml:space="preserve"><value>Límites de reloj</value></data>
+  <data name="Tile_MemoryDetail" xml:space="preserve"><value>Memoria {0}</value></data>
+  <data name="Tile_PowerLimitDetail" xml:space="preserve"><value>Límite {0}</value></data>
+
+  <!-- Overview -->
+  <data name="Overview_NoGpu" xml:space="preserve"><value>No hay GPU disponible</value></data>
+  <data name="Overview_Driver" xml:space="preserve"><value>Controlador {0}</value></data>
+  <data name="OverviewTitle.Text" xml:space="preserve"><value>Resumen</value></data>
+  <data name="OverviewChartTitle.Text" xml:space="preserve"><value>Curva de voltaje/frecuencia</value></data>
+  <data name="OverviewErrorBar.Title" xml:space="preserve"><value>No se pudo abrir la GPU</value></data>
+  <data name="OverviewAfterburnerBar.Title" xml:space="preserve"><value>MSI Afterburner está en ejecución</value></data>
+  <data name="OverviewAfterburnerBar.Message" xml:space="preserve"><value>Afterburner vuelve a aplicar su propio perfil y reescribe sus archivos al cerrarse. Ciérralo antes de optimizar o guardar un perfil.</value></data>
+  <data name="OverviewReadOnlyBar.Title" xml:space="preserve"><value>Modo de solo lectura</value></data>
+  <data name="OverviewReadOnlyBar.Message" xml:space="preserve"><value>Este proceso no tiene permisos de administrador. La monitorización funciona, pero la curva no se puede cambiar. Inicia la aplicación como administrador para optimizar.</value></data>
+  <data name="OverviewDemoBar.Title" xml:space="preserve"><value>Modo de demostración</value></data>
+  <data name="OverviewDemoBar.Message" xml:space="preserve"><value>Se usa una GPU simulada. El hardware real no se toca.</value></data>
+
+  <!-- Optimize -->
+  <data name="OptimizeTitle.Text" xml:space="preserve"><value>Optimizar</value></data>
+  <data name="OptimizePresetHeader.Text" xml:space="preserve"><value>Esfuerzo de búsqueda</value></data>
+  <data name="Preset_Quick" xml:space="preserve"><value>Rápida</value></data>
+  <data name="Preset_Standard" xml:space="preserve"><value>Estándar</value></data>
+  <data name="Preset_Thorough" xml:space="preserve"><value>Exhaustiva</value></data>
+  <data name="Preset_Estimate" xml:space="preserve"><value>Unos {0}</value></data>
+  <data name="OptimizeSafetyMargin.Header" xml:space="preserve"><value>Margen de seguridad (MHz)</value></data>
+  <data name="OptimizeAnchorsHeader.Text" xml:space="preserve"><value>Voltajes de prueba (mV)</value></data>
+  <data name="OptimizeResetAnchors.Content" xml:space="preserve"><value>Restablecer</value></data>
+  <data name="OptimizeRemoveAnchor.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Quitar voltaje de prueba</value></data>
+  <data name="OptimizeAnchorBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Voltaje de prueba (mV)</value></data>
+  <data name="OptimizeNewAnchor.Header" xml:space="preserve"><value>Nuevo voltaje (mV)</value></data>
+  <data name="OptimizeAddAnchor.Content" xml:space="preserve"><value>Añadir</value></data>
+  <data name="OptimizeStart.Content" xml:space="preserve"><value>Iniciar</value></data>
+  <data name="OptimizeCancel.Content" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="OptimizeViewResults.Content" xml:space="preserve"><value>Ver resultados</value></data>
+  <data name="OptimizeNotElevatedBar.Title" xml:space="preserve"><value>No se puede iniciar</value></data>
+  <data name="OptimizeNotElevatedBar.Message" xml:space="preserve"><value>Cambiar la curva V/F requiere permisos de administrador. Reinicia la aplicación como administrador para ejecutar una optimización.</value></data>
+  <data name="OptimizeNoGpuBar.Title" xml:space="preserve"><value>No hay GPU disponible</value></data>
+  <data name="OptimizeNoGpuBar.Message" xml:space="preserve"><value>No se pudo abrir ninguna GPU NVIDIA, así que no hay nada que optimizar.</value></data>
+  <data name="Optimize_Estimate" xml:space="preserve"><value>Duración estimada {0} para {1} voltajes de prueba</value></data>
+  <data name="Optimize_TestProgress" xml:space="preserve"><value>{0} de {1}</value></data>
+  <data name="Optimize_EtaRemaining" xml:space="preserve"><value>Quedan unos {0}</value></data>
+  <data name="Optimize_TestAt" xml:space="preserve"><value>{0}: {1} a {2}</value></data>
+  <data name="OptimizeReportIssue.Content" xml:space="preserve"><value>Vi un problema</value></data>
+
+  <data name="Phase_Idle" xml:space="preserve"><value>Inactivo</value></data>
+  <data name="Phase_Cancelling" xml:space="preserve"><value>Cancelando y restaurando los offsets originales…</value></data>
+  <data name="Phase_Preparing" xml:space="preserve"><value>Preparando</value></data>
+  <data name="Phase_Calibrating" xml:space="preserve"><value>Calibrando la prueba de estrés</value></data>
+  <data name="Phase_WarmingUp" xml:space="preserve"><value>Calentando la GPU</value></data>
+  <data name="Phase_MeasuringReferences" xml:space="preserve"><value>Midiendo el rendimiento de referencia</value></data>
+  <data name="Phase_SearchingAnchors" xml:space="preserve"><value>Buscando relojes estables</value></data>
+  <data name="Phase_BuildingProposals" xml:space="preserve"><value>Creando propuestas</value></data>
+  <data name="Phase_Validating" xml:space="preserve"><value>Validando la curva</value></data>
+  <data name="Phase_Restoring" xml:space="preserve"><value>Restaurando los offsets originales</value></data>
+  <data name="Phase_Finished" xml:space="preserve"><value>Terminado</value></data>
+
+  <data name="Kind_Warmup" xml:space="preserve"><value>Calentamiento</value></data>
+  <data name="Kind_ReferenceStock" xml:space="preserve"><value>Referencia de fábrica</value></data>
+  <data name="Kind_ReferenceCurrent" xml:space="preserve"><value>Referencia actual</value></data>
+  <data name="Kind_Search" xml:space="preserve"><value>Búsqueda</value></data>
+  <data name="Kind_ColdConfirm" xml:space="preserve"><value>Confirmación en frío</value></data>
+  <data name="Kind_Confirm" xml:space="preserve"><value>Confirmación</value></data>
+  <data name="Kind_Validation" xml:space="preserve"><value>Validación</value></data>
+
+  <data name="Outcome_Passed" xml:space="preserve"><value>aprobada</value></data>
+  <data name="Outcome_ComputeError" xml:space="preserve"><value>error de cálculo</value></data>
+  <data name="Outcome_DeviceLost" xml:space="preserve"><value>reinicio del controlador</value></data>
+  <data name="Outcome_Cancelled" xml:space="preserve"><value>cancelada</value></data>
+  <data name="Outcome_Crashed" xml:space="preserve"><value>colgada</value></data>
+  <data name="Outcome_Invalid" xml:space="preserve"><value>punto de trabajo no alcanzado</value></data>
+
+  <data name="Log_Started" xml:space="preserve"><value>Optimización iniciada con {0} voltajes de prueba.</value></data>
+  <data name="Log_WatchdogRestart" xml:space="preserve"><value>El vigilante reinició la aplicación tras un cuelgue ({0} de {1}); la ejecución continúa.</value></data>
+  <data name="Log_Error" xml:space="preserve"><value>Error: {0}</value></data>
+  <data name="Log_Finished" xml:space="preserve"><value>{0} tras {1}.</value></data>
+  <data name="Log_Phase" xml:space="preserve"><value>{0}</value></data>
+  <data name="Log_Anchor" xml:space="preserve"><value>Voltaje {0}: máximo estable {1}, recomendado {2}, rendimiento {3}.</value></data>
+  <data name="Log_TestAt" xml:space="preserve"><value>#{0} {1}, {2} a {3}: {4}</value></data>
+  <data name="Log_Test" xml:space="preserve"><value>#{0} {1}: {2}</value></data>
+
+  <data name="Status_Completed" xml:space="preserve"><value>Completada</value></data>
+  <data name="Status_Cancelled" xml:space="preserve"><value>Cancelada</value></data>
+  <data name="Status_Failed" xml:space="preserve"><value>Fallida</value></data>
+
+  <data name="Result_CompletedTitle" xml:space="preserve"><value>Optimización completada</value></data>
+  <data name="Result_Completed" xml:space="preserve"><value>Recomendado: tope en {0} / {1}, rendimiento esperado {2} a {3}. Revisa las propuestas en la página Resultados.</value></data>
+  <data name="Result_CompletedNoProposal" xml:space="preserve"><value>No se pudo crear ninguna propuesta.</value></data>
+  <data name="Result_CancelledTitle" xml:space="preserve"><value>Optimización cancelada</value></data>
+  <data name="Result_Cancelled" xml:space="preserve"><value>Se restauraron los offsets originales.</value></data>
+  <data name="Result_FailedTitle" xml:space="preserve"><value>La optimización falló</value></data>
+  <data name="Result_ErrorTitle" xml:space="preserve"><value>Error inesperado</value></data>
+  <data name="Result_NotRestored" xml:space="preserve"><value>No se pudieron restaurar los offsets originales. Usa "Restaurar original" en la página Resultados o restablece la curva en Afterburner.</value></data>
+  <data name="Result_UserIssues" xml:space="preserve"><value>Reportaste problemas en {0} mV. No uses los perfiles con tope en {0} mV o menos; revisa las observaciones antes de aplicar.</value></data>
+
+  <data name="Failure_None" xml:space="preserve"><value>Fallo desconocido.</value></data>
+  <data name="Failure_GpuAccessDenied" xml:space="preserve"><value>El controlador rechazó el cambio: se requieren permisos de administrador.</value></data>
+  <data name="Failure_GpuControlError" xml:space="preserve"><value>El controlador rechazó un cambio de curva.</value></data>
+  <data name="Failure_StockUnstable" xml:space="preserve"><value>La GPU era inestable incluso con la curva de fábrica.</value></data>
+  <data name="Failure_NoUsableAnchors" xml:space="preserve"><value>Ningún voltaje de prueba produjo un resultado usable.</value></data>
+  <data name="Failure_SessionMismatch" xml:space="preserve"><value>La sesión se grabó en otra GPU.</value></data>
+  <data name="Failure_GpuUnresponsive" xml:space="preserve"><value>La GPU dejó de responder tras un reinicio del controlador (sin telemetría o la curva no se aplicó). Reinicia el PC y vuelve a abrir la aplicación para continuar.</value></data>
+
+  <data name="Warning_DeviceLost" xml:space="preserve"><value>El controlador de la GPU se reinició; esperando a que se recupere.</value></data>
+  <data name="Warning_IntensityReduced" xml:space="preserve"><value>No se alcanzó el reloj objetivo; se reduce la carga.</value></data>
+  <data name="Warning_AnchorLimited" xml:space="preserve"><value>El voltaje {0} está limitado por potencia o temperatura.</value></data>
+  <data name="Warning_AnchorSkipped" xml:space="preserve"><value>Se omitió el voltaje {0}.</value></data>
+  <data name="Warning_AnchorUnconfirmed" xml:space="preserve"><value>No se pudo confirmar el voltaje {0} y se omitió.</value></data>
+  <data name="Warning_CurrentCurveUnstable" xml:space="preserve"><value>La curva actual falló la prueba de referencia.</value></data>
+  <data name="Warning_MarginIncreased" xml:space="preserve"><value>La validación falló; el margen de seguridad se aumentó en {0} MHz.</value></data>
+  <data name="Warning_ValidationFailed" xml:space="preserve"><value>No se pudo validar la propuesta.</value></data>
+  <data name="Warning_RestoreFailed" xml:space="preserve"><value>No se pudieron restaurar los offsets originales: {0}</value></data>
+  <data name="Warning_ResumedFromSession" xml:space="preserve"><value>Continuando la sesión {0}.</value></data>
+  <data name="Warning_CoolingDown" xml:space="preserve"><value>Confirmación en frío a {0}: la GPU se enfría y luego una ráfaga corta ejecuta el reloj completo de la curva.</value></data>
+  <data name="Warning_TelemetryLost" xml:space="preserve"><value>La prueba #{0} no recibió telemetría; reconectando con la GPU y repitiéndola.</value></data>
+  <data name="Warning_WorkerRestarted" xml:space="preserve"><value>El proceso de prueba dejó de responder o terminó inesperadamente; se reinició y la ejecución continúa (reinicio {0}).</value></data>
+
+  <data name="Dialog_AfterburnerTitle" xml:space="preserve"><value>Cierra MSI Afterburner primero</value></data>
+  <data name="Dialog_AfterburnerMessage" xml:space="preserve"><value>MSI Afterburner está en ejecución. Vuelve a aplicar su propio perfil y sobrescribiría las curvas de prueba. Ciérralo y elige "Comprobar de nuevo".</value></data>
+  <data name="Dialog_AfterburnerRetry" xml:space="preserve"><value>Comprobar de nuevo</value></data>
+  <data name="Dialog_AfterburnerIgnore" xml:space="preserve"><value>Iniciar de todos modos</value></data>
+  <data name="Dialog_Cancel" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="Dialog_CloseTitle" xml:space="preserve"><value>Hay una operación en curso</value></data>
+  <data name="Dialog_CloseMessage" xml:space="preserve"><value>Cerrar ahora cancela la prueba y restaura primero los offsets originales. Puede tardar unos segundos.</value></data>
+  <data name="Dialog_CloseConfirm" xml:space="preserve"><value>Cancelar y cerrar</value></data>
+  <data name="Dialog_ClosingTitle" xml:space="preserve"><value>Cerrando</value></data>
+  <data name="Dialog_ClosingMessage" xml:space="preserve"><value>Restaurando los offsets originales. La ventana se cerrará al terminar.</value></data>
+
+  <!-- User observations -->
+  <data name="Issue_Title" xml:space="preserve"><value>¿Qué viste durante la prueba?</value></data>
+  <data name="Issue_Intro" xml:space="preserve"><value>Marca solo lo que creas relacionado con la prueba de {0}. Si no viste nada, cancela.</value></data>
+  <data name="Issue_Flicker" xml:space="preserve"><value>Parpadeo o pantalla negra</value></data>
+  <data name="Issue_Artifacts" xml:space="preserve"><value>Puntos, líneas o cuadros de colores</value></data>
+  <data name="Issue_Textures" xml:space="preserve"><value>Texturas rotas o geometría incorrecta</value></data>
+  <data name="Issue_Freeze" xml:space="preserve"><value>Congelamiento o cierre del juego</value></data>
+  <data name="Issue_Other" xml:space="preserve"><value>Otro problema</value></data>
+  <data name="Issue_NoteHeader" xml:space="preserve"><value>Nota (opcional)</value></data>
+  <data name="Issue_NoneSelected" xml:space="preserve"><value>Marca al menos un problema o cancela.</value></data>
+  <data name="Issue_Submit" xml:space="preserve"><value>Registrar problema</value></data>
+  <data name="Issue_NoTest" xml:space="preserve"><value>Espera a que empiece una prueba para registrar lo que ves.</value></data>
+  <data name="Issue_Logged" xml:space="preserve"><value>Problema registrado en {0}: {1}</value></data>
+  <data name="Issue_HistoryTitle" xml:space="preserve"><value>Observaciones de pruebas anteriores</value></data>
+  <data name="Issue_HistoryMessage" xml:space="preserve"><value>En una prueba anterior reportaste problemas a {0} mV. Los perfiles con tope en {0} mV o menos no son confiables. ¿Quieres excluir esos voltajes de esta ejecución?</value></data>
+  <data name="Issue_HistoryExclude" xml:space="preserve"><value>Excluir voltajes marcados</value></data>
+  <data name="Issue_HistoryKeep" xml:space="preserve"><value>Continuar igual</value></data>
+  <data name="Issue_HistoryEmpty" xml:space="preserve"><value>No quedan voltajes de prueba después de excluir los marcados. Añade uno más alto o borra las observaciones en Ajustes.</value></data>
+
+  <!-- Results -->
+  <data name="ResultsTitle.Text" xml:space="preserve"><value>Resultados</value></data>
+  <data name="ResultsEmptyTitle.Text" xml:space="preserve"><value>Aún no hay resultados</value></data>
+  <data name="ResultsEmptyText.Text" xml:space="preserve"><value>Ejecuta una optimización para obtener propuestas de una curva de voltaje/frecuencia ajustada.</value></data>
+  <data name="ResultsGoOptimize.Content" xml:space="preserve"><value>Ir a Optimizar</value></data>
+  <data name="ResultsNotElevatedBar.Title" xml:space="preserve"><value>Modo de solo lectura</value></data>
+  <data name="ResultsNotElevatedBar.Message" xml:space="preserve"><value>Aplicar, validar y restaurar requieren permisos de administrador. Guardar en Afterburner y exportar siguen funcionando.</value></data>
+  <data name="ResultsProposalsHeader.Text" xml:space="preserve"><value>Propuestas</value></data>
+  <data name="ResultsRecommendedBadge.Text" xml:space="preserve"><value>Recomendada</value></data>
+  <data name="ResultsCardPower.Text" xml:space="preserve"><value>Potencia esperada</value></data>
+  <data name="ResultsCardPerformance.Text" xml:space="preserve"><value>Rendimiento frente a fábrica</value></data>
+  <data name="ResultsApply.Content" xml:space="preserve"><value>Aplicar a la GPU</value></data>
+  <data name="ResultsShift.Header" xml:space="preserve"><value>Desplazar la curva</value></data>
+  <data name="ResultsShiftHint.Text" xml:space="preserve"><value>Desplazamiento: + sube (cada voltaje hasta el reloj medido bajo carga), − baja. Límite de reloj: más bajo corta la curva arriba, más alto mueve el tope a un voltaje mayor (hasta el reloj medido más alto); también haciendo clic en el gráfico. Aplicar, Guardar y Exportar usan el resultado.</value></data>
+  <data name="ResultsClockLimit.Header" xml:space="preserve"><value>Límite de reloj</value></data>
+  <data name="ResultsValidate.Content" xml:space="preserve"><value>Validar</value></data>
+  <data name="ResultsSave.Content" xml:space="preserve"><value>Guardar en Afterburner (opcional)</value></data>
+  <data name="ResultsExport.Content" xml:space="preserve"><value>Exportar</value></data>
+  <data name="ResultsExportJson.Text" xml:space="preserve"><value>JSON</value></data>
+  <data name="ResultsExportCsv.Text" xml:space="preserve"><value>CSV</value></data>
+  <data name="ResultsRestore.Content" xml:space="preserve"><value>Restaurar original</value></data>
+  <data name="ResultsValidatingTitle.Text" xml:space="preserve"><value>Validando bajo carga variable</value></data>
+  <data name="ResultsCancelValidation.Content" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="ResultsChartTitle.Text" xml:space="preserve"><value>Propuesta seleccionada</value></data>
+  <data name="ResultsAnchorsHeader.Text" xml:space="preserve"><value>Voltajes de prueba</value></data>
+  <data name="ResultsColVoltage.Text" xml:space="preserve"><value>Voltaje</value></data>
+  <data name="ResultsColStock.Text" xml:space="preserve"><value>Fábrica</value></data>
+  <data name="ResultsColMaxStable.Text" xml:space="preserve"><value>Máximo estable</value></data>
+  <data name="ResultsColRecommended.Text" xml:space="preserve"><value>Recomendado</value></data>
+  <data name="ResultsColPower.Text" xml:space="preserve"><value>Potencia</value></data>
+  <data name="ResultsColPerformance.Text" xml:space="preserve"><value>Rendimiento</value></data>
+  <data name="ResultsColPerfPerWatt.Text" xml:space="preserve"><value>Rend./W</value></data>
+  <data name="ResultsColNote.Text" xml:space="preserve"><value>Nota</value></data>
+  <data name="ResultsIssuesBar.Title" xml:space="preserve"><value>Observaciones del usuario</value></data>
+  <data name="ResultsIssuesMessage" xml:space="preserve"><value>Reportaste problemas en {0} mV en una prueba anterior. Los perfiles con tope en ese voltaje o menos no son confiables.</value></data>
+  <data name="ResultsCardTemperature.Text" xml:space="preserve"><value>Temperatura</value></data>
+  <data name="ResultsCardStability.Text" xml:space="preserve"><value>Estabilidad</value></data>
+  <data name="Results_NoIssues" xml:space="preserve"><value>Sin observaciones</value></data>
+  <data name="Results_IssueCount" xml:space="preserve"><value>{0} observaciones hasta {1} mV</value></data>
+  <data name="ResultsSaveStartup.Content" xml:space="preserve"><value>Guardar para el inicio</value></data>
+  <data name="Results_StartupSavedTitle" xml:space="preserve"><value>Perfil guardado para el inicio</value></data>
+  <data name="Results_StartupSavedMessage" xml:space="preserve"><value>La curva se aplicó y se volverá a aplicar al iniciar sesión con la tarea {0}. No depende de MSI Afterburner.</value></data>
+  <data name="Results_StartupSavedApplyFailed" xml:space="preserve"><value>El perfil se guardó para el inicio, pero no se pudo aplicar ahora: {0}</value></data>
+  <data name="Results_StartupFailedTitle" xml:space="preserve"><value>No se pudo guardar el perfil de inicio</value></data>
+
+  <data name="Proposal_Efficient" xml:space="preserve"><value>Eficiente</value></data>
+  <data name="Proposal_MaxEfficiency" xml:space="preserve"><value>Máxima eficiencia</value></data>
+  <data name="Proposal_Performance" xml:space="preserve"><value>Rendimiento</value></data>
+  <data name="Proposal_Uniform" xml:space="preserve"><value>Offset uniforme</value></data>
+  <data name="Proposal_Custom" xml:space="preserve"><value>Curva actual de la GPU</value></data>
+  <data name="Proposal_Anchor" xml:space="preserve"><value>Perfil {0}</value></data>
+
+  <data name="Results_Summary" xml:space="preserve"><value>{0} tras {1}, {2} pruebas.</value></data>
+  <data name="Results_Reference" xml:space="preserve"><value>Referencia de fábrica: {0} a {1}.</value></data>
+  <data name="Results_Selection" xml:space="preserve"><value>Curva seleccionada: tope en {0}, {1} · unos {2} ({3}) · rendimiento aproximado {4} de fábrica</value></data>
+  <data name="Results_PowerVsStock" xml:space="preserve"><value>{0} frente a fábrica</value></data>
+  <data name="Results_CapText" xml:space="preserve"><value>Tope en {0}, {1}</value></data>
+  <data name="Results_MarginText" xml:space="preserve"><value>+{0} MHz de margen</value></data>
+  <data name="Results_Validated" xml:space="preserve"><value>Validada</value></data>
+  <data name="Results_NotValidated" xml:space="preserve"><value>Sin validar</value></data>
+  <data name="Results_NoteCap" xml:space="preserve"><value>Punto límite</value></data>
+  <data name="Results_NoteLimited" xml:space="preserve"><value>Limitada</value></data>
+  <data name="Results_DoneTitle" xml:space="preserve"><value>Listo</value></data>
+  <data name="Results_AppliedMessage" xml:space="preserve"><value>La curva "{0}" está activa en la GPU. No está guardada: un reinicio o un reinicio del controlador la elimina.</value></data>
+  <data name="Results_RestoredMessage" xml:space="preserve"><value>Los offsets anteriores a la optimización vuelven a estar activos.</value></data>
+  <data name="Results_ApplyFailedTitle" xml:space="preserve"><value>No se pudo escribir la curva</value></data>
+  <data name="Results_ValidationPassedTitle" xml:space="preserve"><value>Validación superada</value></data>
+  <data name="Results_ValidationPassed" xml:space="preserve"><value>La curva es estable bajo carga variable (margen extra {0} MHz).</value></data>
+  <data name="Results_ValidationFailedTitle" xml:space="preserve"><value>La validación falló</value></data>
+  <data name="Results_ValidationFailed" xml:space="preserve"><value>La curva no fue estable ni con el margen aumentado a {0} MHz. Usa un tope más bajo o un margen de seguridad mayor.</value></data>
+  <data name="Results_ValidationCancelledTitle" xml:space="preserve"><value>Validación cancelada</value></data>
+  <data name="Results_ValidationCancelled" xml:space="preserve"><value>Se restauraron los offsets anteriores.</value></data>
+  <data name="Results_ValidationErrorTitle" xml:space="preserve"><value>La validación falló con un error</value></data>
+  <data name="Results_ValidatingProgress" xml:space="preserve"><value>{0} de {1}</value></data>
+  <data name="Results_SavedTitle" xml:space="preserve"><value>Perfil guardado</value></data>
+  <data name="Results_SavedMessage" xml:space="preserve"><value>Escrito en la ranura {0} del archivo de perfiles de Afterburner.
+Copia de seguridad del archivo anterior: {1}</value></data>
+  <data name="Results_SaveFailedTitle" xml:space="preserve"><value>No se pudo guardar el perfil</value></data>
+  <data name="Results_ExportedTitle" xml:space="preserve"><value>Exportado</value></data>
+  <data name="Results_ExportedMessage" xml:space="preserve"><value>Guardado en {0}</value></data>
+  <data name="Results_ExportFailedTitle" xml:space="preserve"><value>La exportación falló</value></data>
+
+  <!-- Save to Afterburner dialog -->
+  <data name="SaveProfileDialog.Title" xml:space="preserve"><value>Guardar en perfil de Afterburner</value></data>
+  <data name="SaveProfileDialog.PrimaryButtonText" xml:space="preserve"><value>Guardar</value></data>
+  <data name="SaveProfileDialog.CloseButtonText" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="SaveProfileIntro.Text" xml:space="preserve"><value>La curva se escribe en la ranura elegida del archivo de perfiles de Afterburner de esta GPU. Primero se crea una copia de seguridad.</value></data>
+  <data name="SaveProfileRunningBar.Title" xml:space="preserve"><value>MSI Afterburner está en ejecución</value></data>
+  <data name="SaveProfileRunningBar.Message" xml:space="preserve"><value>Afterburner reescribe sus archivos de perfil al cerrarse, lo que descartaría el cambio. Ciérralo primero.</value></data>
+  <data name="SaveProfileCheckAgain.Content" xml:space="preserve"><value>Comprobar de nuevo</value></data>
+  <data name="SaveProfileMissingBar.Title" xml:space="preserve"><value>No se encontró archivo de perfiles</value></data>
+  <data name="SaveProfileMissingBar.Message" xml:space="preserve"><value>Afterburner aún no ha creado un archivo de perfiles para esta GPU. Abre Afterburner una vez y ciérralo.</value></data>
+  <data name="SaveProfileSlot.Header" xml:space="preserve"><value>Ranura de perfil</value></data>
+  <data name="SaveProfile_SlotEmpty" xml:space="preserve"><value>Ranura {0} (vacía)</value></data>
+  <data name="SaveProfile_SlotUsed" xml:space="preserve"><value>Ranura {0} (en uso, se sobrescribirá)</value></data>
+  <data name="SaveProfile_RunningError" xml:space="preserve"><value>MSI Afterburner está en ejecución. Ciérralo antes de guardar un perfil.</value></data>
+
+  <!-- Settings -->
+  <data name="SettingsTitle.Text" xml:space="preserve"><value>Ajustes</value></data>
+  <data name="SettingsDemoHeader.Text" xml:space="preserve"><value>Modo de demostración</value></data>
+  <data name="SettingsDemoDescription.Text" xml:space="preserve"><value>Usa una GPU y una prueba de estrés simuladas en lugar del hardware real, para probar todo el flujo sin carga. Los perfiles guardados van a una copia temporal.</value></data>
+  <data name="SettingsDemoSwitch.OnContent" xml:space="preserve"><value>Activado</value></data>
+  <data name="SettingsDemoSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Modo de demostración</value></data>
+  <data name="SettingsDemoSwitch.OffContent" xml:space="preserve"><value>Desactivado</value></data>
+  <data name="SettingsBusyBar.Title" xml:space="preserve"><value>Hay una operación en curso</value></data>
+  <data name="SettingsBusyBar.Message" xml:space="preserve"><value>Espera a que termine antes de cambiar de modo.</value></data>
+  <data name="SettingsAboutHeader.Text" xml:space="preserve"><value>Acerca de</value></data>
+  <data name="Settings_Version" xml:space="preserve"><value>Versión {0}</value></data>
+  <data name="Settings_SessionsFolder" xml:space="preserve"><value>Sesiones: {0}</value></data>
+  <data name="Settings_ProfilesFolder" xml:space="preserve"><value>Perfiles de Afterburner (opcional): {0}</value></data>
+  <data name="Settings_Issues" xml:space="preserve"><value>Observaciones guardadas: {0} en {1}</value></data>
+  <data name="SettingsClearIssues.Content" xml:space="preserve"><value>Borrar observaciones</value></data>
+  <data name="SettingsClearIssuesTitle" xml:space="preserve"><value>Borrar observaciones</value></data>
+  <data name="SettingsClearIssuesMessage" xml:space="preserve"><value>Se borrarán todas las observaciones guardadas. La próxima optimización no excluirá ningún voltaje por este motivo.</value></data>
+  <data name="SettingsClearIssuesConfirm" xml:space="preserve"><value>Borrar</value></data>
+  <data name="SettingsIssuesCleared" xml:space="preserve"><value>Se borraron las observaciones guardadas.</value></data>
+  <data name="SettingsLanguageHeader.Text" xml:space="preserve"><value>Idioma</value></data>
+  <data name="SettingsLanguageDescription.Text" xml:space="preserve"><value>Elige el idioma de la interfaz. Se aplica al reiniciar la aplicación.</value></data>
+  <data name="SettingsLanguageBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Idioma</value></data>
+  <data name="SettingsLanguageRestart.Content" xml:space="preserve"><value>Reiniciar ahora</value></data>
+  <data name="SettingsLanguageSaved" xml:space="preserve"><value>Idioma guardado</value></data>
+  <data name="SettingsLanguageRestartHint" xml:space="preserve"><value>Reinicia la aplicación para ver la interfaz en el idioma elegido.</value></data>
+  <data name="SettingsStartupHeader.Text" xml:space="preserve"><value>Perfil al iniciar Windows</value></data>
+  <data name="SettingsStartupDescription.Text" xml:space="preserve"><value>VoltCurve guarda la curva elegida y la aplica al iniciar sesión mediante una tarea programada con permisos de administrador. No usa MSI Afterburner.</value></data>
+  <data name="SettingsStartupNone" xml:space="preserve"><value>No hay un perfil guardado para el inicio de Windows.</value></data>
+  <data name="SettingsStartupActive" xml:space="preserve"><value>Perfil activo: {0} ({1}, {2}). Se aplica al iniciar sesión.</value></data>
+  <data name="SettingsStartupTaskMissing" xml:space="preserve"><value>El perfil está guardado, pero la tarea de inicio no está instalada. Vuelve a guardarlo desde Resultados.</value></data>
+  <data name="SettingsStartupRemove.Content" xml:space="preserve"><value>Quitar del inicio</value></data>
+  <data name="SettingsStartupRemoveTitle" xml:space="preserve"><value>Quitar el perfil del inicio</value></data>
+  <data name="SettingsStartupRemoveMessage" xml:space="preserve"><value>Se borrará el perfil guardado y su tarea de inicio. La curva aplicada ahora mismo no cambia.</value></data>
+  <data name="SettingsStartupRemoveConfirm" xml:space="preserve"><value>Quitar</value></data>
+  <data name="SettingsStartupRemoved" xml:space="preserve"><value>El perfil se quitó del inicio de Windows.</value></data>
+  <data name="SettingsStartupRemoveFailed" xml:space="preserve"><value>No se pudo quitar el perfil del inicio</value></data>
+
+  <!-- Crash recovery -->
+  <data name="Recovery_Title" xml:space="preserve"><value>Se encontró una optimización sin terminar</value></data>
+  <data name="Recovery_Message" xml:space="preserve"><value>Una optimización iniciada el {0} no terminó; puede que la aplicación o el PC se hayan colgado. Completó {1} pruebas y {2} voltajes de prueba. Ahora se pueden restaurar los offsets originales y continuar donde se detuvo.</value></data>
+  <data name="Recovery_MessageAt" xml:space="preserve"><value>Una optimización iniciada el {0} no terminó; puede que la aplicación o el PC se hayan colgado. La prueba en {1} estaba en curso y se marcará como fallida. Completó {2} pruebas y {3} voltajes de prueba. Puedes restaurar los offsets originales y continuar donde se detuvo.</value></data>
+  <data name="Recovery_Resume" xml:space="preserve"><value>Restaurar y continuar</value></data>
+  <data name="Recovery_RestoreOnly" xml:space="preserve"><value>Solo restaurar</value></data>
+  <data name="Recovery_Ignore" xml:space="preserve"><value>Ignorar</value></data>
+  <data name="Recovery_NeedsAdminTitle" xml:space="preserve"><value>Se encontró una optimización sin terminar</value></data>
+  <data name="Recovery_NeedsAdmin" xml:space="preserve"><value>Una optimización iniciada el {0} no terminó. Inicia la aplicación como administrador para restaurar los offsets originales.</value></data>
+  <data name="Recovery_ErrorTitle" xml:space="preserve"><value>La comprobación de inicio falló</value></data>
+  <data name="Recovery_RestoredTitle" xml:space="preserve"><value>Offsets originales restaurados</value></data>
+  <data name="Recovery_Restored" xml:space="preserve"><value>Los offsets anteriores a la optimización interrumpida vuelven a estar activos.</value></data>
+  <data name="Recovery_RestoredCrash" xml:space="preserve"><value>Los offsets anteriores a la optimización interrumpida vuelven a estar activos. La prueba que estaba en curso se registra como un cuelgue.</value></data>
+  <data name="Recovery_RestoredCrashAt" xml:space="preserve"><value>Los offsets anteriores a la optimización interrumpida vuelven a estar activos. La prueba en {0} se registró como un cuelgue.</value></data>
+  <data name="Recovery_MismatchTitle" xml:space="preserve"><value>Otra GPU</value></data>
+  <data name="Recovery_Mismatch" xml:space="preserve"><value>La sesión se grabó en otra GPU, así que no se restauró nada.</value></data>
+  <data name="Recovery_FailedTitle" xml:space="preserve"><value>Error al restaurar</value></data>
+</root>
