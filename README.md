@@ -21,12 +21,21 @@ Optimizador automático de undervolt para tarjetas gráficas **NVIDIA** en Windo
   - En algunas laptops el fabricante puede bloquear la edición de la curva V/F desde el BIOS/driver.
 - **Permisos:** requiere ejecutarse como **Administrador** para modificar la curva en el driver y capturar FPS por ETW.
 
-## Cómo usar (versión portable)
+## Cómo descargar e instalar
 
-1. Descarga el archivo `VoltCurve-win-x64.zip` desde la sección **Releases** de GitHub.
-2. Descomprímelo en una carpeta fija (por ejemplo `C:\Apps\VoltCurve\`). **No necesita instalar .NET** (incluye todo lo necesario).
-3. Ejecuta `VoltCurve.App.exe` (aceptando el permiso de Administrador) y opcionalmente crea un acceso directo en el Escritorio.
-4. En **Overlay de rendimiento (FPS)** (en **Ajustes**) o con **`Ctrl+Shift+O`** activas/ocultas el contador en juegos en modo *Sin bordes* o *Ventana*.
+En la sección [**Releases**](https://github.com/franalepe/voltcurve/releases) tienes dos formatos (ninguno requiere instalar .NET):
+
+### Opción 1: Instalador (recomendado)
+1. Descarga **`VoltCurve-Setup-v0.2.0.exe`**.
+2. Ejecútalo, elige si quieres crear el icono en el Escritorio y completa la instalación.
+3. Abre **VoltCurve** (acepta el permiso de Administrador cuando Windows lo solicite).
+
+### Opción 2: Versión portable (sin instalar)
+1. Descarga **`VoltCurve-win-x64.zip`**.
+2. Extrae la carpeta **`VoltCurve`** en una ruta fija (por ejemplo `C:\Apps\VoltCurve\`).
+3. Ejecuta **`VoltCurve.App.exe`** como **Administrador**.
+
+En ambos casos, dentro de **Ajustes → Overlay de rendimiento (FPS)** o con **`Ctrl+Shift+O`** puedes activar/ocultar el contador en juegos en modo *Sin bordes* o *Ventana*.
 
 ## Compilar desde el código fuente
 
