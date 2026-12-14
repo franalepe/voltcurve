@@ -15,6 +15,7 @@
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
 
@@ -55,7 +56,51 @@
                     Severity="Informational" />
             </StackPanel>
 
-            <ItemsRepeater Grid.Row="2" ItemsSource="{x:Bind ViewModel.Tiles.All}">
+            <!-- Active GPU profile summary -->
+            <Border
+                Grid.Row="2"
+                Style="{StaticResource CardBorderStyle}"
+                Visibility="{x:Bind ViewModel.HasGpu, Mode=OneWay}">
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Spacing="3">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock x:Uid="OverviewActiveProfileLabel" VerticalAlignment="Center" Style="{StaticResource SecondaryTextStyle}" />
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource BodyStrongTextBlockStyle}"
+                                Text="{x:Bind ViewModel.ActiveProfileName, Mode=OneWay}" />
+                            <Border
+                                Padding="8,2"
+                                VerticalAlignment="Center"
+                                Background="{ThemeResource SystemFillColorSuccessBrush}"
+                                CornerRadius="4"
+                                Visibility="{x:Bind ViewModel.ActiveProfileIsStartup, Mode=OneWay}">
+                                <TextBlock
+                                    x:Uid="ProfilesStartupBadge"
+                                    Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"
+                                    Style="{StaticResource CaptionTextBlockStyle}" />
+                            </Border>
+                        </StackPanel>
+                        <TextBlock
+                            Style="{StaticResource SecondaryTextStyle}"
+                            Text="{x:Bind ViewModel.ActiveProfileDetail, Mode=OneWay}" />
+                        <TextBlock
+                            Style="{StaticResource SecondaryTextStyle}"
+                            Text="{x:Bind ViewModel.ActiveProfileStartupNote, Mode=OneWay}" />
+                    </StackPanel>
+                    <Button
+                        x:Uid="OverviewManageProfiles"
+                        Grid.Column="1"
+                        VerticalAlignment="Center"
+                        Click="GoProfiles_Click" />
+                </Grid>
+            </Border>
+
+            <ItemsRepeater Grid.Row="3" ItemsSource="{x:Bind ViewModel.Tiles.All}">
                 <ItemsRepeater.Layout>
                     <UniformGridLayout
                         ItemsStretch="Fill"
@@ -83,7 +128,7 @@
             </ItemsRepeater>
 
             <Border
-                Grid.Row="3"
+                Grid.Row="4"
                 MinHeight="320"
                 Style="{StaticResource CardBorderStyle}">
                 <Grid RowSpacing="8">

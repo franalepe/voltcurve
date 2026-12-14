@@ -8,6 +8,7 @@ public sealed class AppViewModels
     private AppViewModels(GpuSession session)
     {
         Overview = new OverviewViewModel(session);
+        Profiles = new ProfilesViewModel(session);
         Optimize = new OptimizeViewModel(session);
         Results = new ResultsViewModel(session);
     }
@@ -15,6 +16,8 @@ public sealed class AppViewModels
     public static AppViewModels Current { get; private set; } = null!;
 
     public OverviewViewModel Overview { get; }
+
+    public ProfilesViewModel Profiles { get; }
 
     public OptimizeViewModel Optimize { get; }
 

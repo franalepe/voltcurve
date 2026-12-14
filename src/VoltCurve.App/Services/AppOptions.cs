@@ -32,6 +32,9 @@ public sealed class AppOptions
     /// <summary>How often the watchdog has restarted the app for the current run.</summary>
     public int Restarts { get; private init; }
 
+    /// <summary>Starts with the floating performance overlay visible.</summary>
+    public bool ShowOverlay { get; private init; }
+
     /// <summary>Arguments to hand to a restarted app (simulation, language, theme, speed).</summary>
     public IReadOnlyList<string> PassThrough { get; private init; } = [];
 
@@ -43,6 +46,7 @@ public sealed class AppOptions
         var speed = 10.0;
         var autoStart = false;
         var autoResume = false;
+        var showOverlay = false;
         var restarts = 0;
         var passThrough = new List<string>();
         for (var i = 0; i < args.Count; i++)
@@ -52,6 +56,7 @@ public sealed class AppOptions
                 case "--simulate": simulate = true; passThrough.Add(args[i]); break;
                 case "--autostart": autoStart = true; break;
                 case "--resume": autoResume = true; break;
+                case "--overlay": showOverlay = true; break;
                 case "--restarts" when i + 1 < args.Count && int.TryParse(args[i + 1], CultureInfo.InvariantCulture, out var r):
                     restarts = r;
                     i++;
@@ -71,7 +76,7 @@ public sealed class AppOptions
         return new AppOptions
         {
             Simulate = simulate, Language = language, SimulationSpeed = speed, StartPage = page, AutoStart = autoStart, Theme = theme,
-            AutoResume = autoResume, Restarts = restarts, PassThrough = passThrough,
+            AutoResume = autoResume, Restarts = restarts, ShowOverlay = showOverlay, PassThrough = passThrough,
         };
     }
 }

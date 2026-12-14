@@ -227,6 +227,7 @@
                         Command="{x:Bind ViewModel.ApplyCommand}"
                         Style="{StaticResource AccentButtonStyle}" />
                     <Button x:Uid="ResultsValidate" Command="{x:Bind ViewModel.ValidateCommand}" />
+                    <Button x:Uid="ResultsSaveLibrary" Command="{x:Bind ViewModel.SaveToLibraryCommand}" />
                     <Button x:Uid="ResultsSaveStartup" Command="{x:Bind ViewModel.SaveStartupCommand}" />
                     <Button x:Uid="ResultsSave" Command="{x:Bind ViewModel.SaveCommand}" />
                     <DropDownButton x:Uid="ResultsExport">

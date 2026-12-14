@@ -13,6 +13,8 @@ public sealed partial class SettingsPage : Page
 {
     private bool updating;
     private bool updatingLanguage;
+    private bool updatingOverlay;
+    private bool overlaySubscribed;
 
     public SettingsPage()
     {
@@ -29,10 +31,18 @@ public sealed partial class SettingsPage : Page
         LanguageBar.IsOpen = false;
         StartupBar.IsOpen = false;
 
-        var language = AppSettings.Load().Language;
+        var settings = OverlayController.Current?.Settings ?? AppSettings.Load();
         updatingLanguage = true;
-        LanguageBox.SelectedIndex = language.StartsWith("en", StringComparison.OrdinalIgnoreCase) ? 1 : 0;
+        LanguageBox.SelectedIndex = settings.Language.StartsWith("en", StringComparison.OrdinalIgnoreCase) ? 1 : 0;
         updatingLanguage = false;
+
+        if (!overlaySubscribed && OverlayController.Current is { } controller)
+        {
+            controller.StateChanged += OnOverlayStateChanged;
+            overlaySubscribed = true;
+        }
+
+        SyncOverlayControls();
 
         VersionText.Text = Loc.Format("Settings_Version", typeof(SettingsPage).Assembly.GetName().Version);
         SessionsText.Text = Loc.Format("Settings_SessionsFolder", JsonSessionStore.DefaultDirectory);
@@ -47,12 +57,65 @@ public sealed partial class SettingsPage : Page
     {
         if (updatingLanguage) return;
         var tag = (LanguageBox.SelectedItem as ComboBoxItem)?.Tag as string ?? "es";
-        AppSettings.Save(new AppSettings(tag));
+        if (OverlayController.Current is { } controller)
+            controller.RefreshLanguage(tag);
+        else
+            AppSettings.Save(AppSettings.Load() with { Language = tag });
         LanguageBar.Title = Loc.Get("SettingsLanguageSaved");
         LanguageBar.Message = Loc.Get("SettingsLanguageRestartHint");
         LanguageBar.Severity = InfoBarSeverity.Success;
         LanguageBar.IsOpen = true;
     }
+
+    private void OnOverlayStateChanged() => SyncOverlayControls();
+
+    private void SyncOverlayControls()
+    {
+        var controller = OverlayController.Current;
+        var settings = controller?.Settings ?? AppSettings.Load();
+        updatingOverlay = true;
+        OverlaySwitch.IsOn = controller?.IsVisible ?? settings.OverlayEnabled;
+        OverlayCornerBox.SelectedIndex = settings.OverlayCorner switch
+        {
+            OverlayCorner.TopLeft => 1,
+            OverlayCorner.BottomRight => 2,
+            OverlayCorner.BottomLeft => 3,
+            _ => 0,
+        };
+        OverlayScaleBox.SelectedIndex = settings.OverlayScale switch
+        {
+            OverlayScale.Small => 0,
+            OverlayScale.Large => 2,
+            _ => 1,
+        };
+        MinimizeToTraySwitch.IsOn = settings.MinimizeToTray;
+        MinimizeToTrayButton.IsEnabled = controller is { IsVisible: true };
+        updatingOverlay = false;
+    }
+
+    private void OverlaySwitch_Toggled(object sender, RoutedEventArgs e)
+    {
+        if (updatingOverlay) return;
+        OverlayController.Current?.SetVisible(OverlaySwitch.IsOn);
+        MinimizeToTrayButton.IsEnabled = OverlayController.Current is { IsVisible: true };
+    }
+
+    private void OverlayCombo_SelectionChanged(object sender, SelectionChangedEventArgs e) => SaveOverlayOptions();
+
+    private void OverlayTray_Toggled(object sender, RoutedEventArgs e) => SaveOverlayOptions();
+
+    private void SaveOverlayOptions()
+    {
+        if (updatingOverlay) return;
+        var cornerTag = (OverlayCornerBox.SelectedItem as ComboBoxItem)?.Tag as string;
+        var scaleTag = (OverlayScaleBox.SelectedItem as ComboBoxItem)?.Tag as string;
+        var corner = Enum.TryParse<OverlayCorner>(cornerTag, out var c) ? c : OverlayCorner.TopRight;
+        var scale = Enum.TryParse<OverlayScale>(scaleTag, out var s) ? s : OverlayScale.Normal;
+        OverlayController.Current?.UpdatePreferences(corner, scale, MinimizeToTraySwitch.IsOn);
+    }
+
+    private void MinimizeToTray_Click(object sender, RoutedEventArgs e) =>
+        OverlayController.Current?.RequestMinimizeToTray();
 
     /// <summary>Restarts the app so the new language applies.</summary>
     private void Restart_Click(object sender, RoutedEventArgs e)
@@ -135,6 +198,7 @@ public sealed partial class SettingsPage : Page
                 StartupTask.Uninstall();
                 StartupProfileStore.Clear();
             });
+            ProfileLibraryStore.NotifyChanged();
             StartupBar.Title = Loc.Get("SettingsStartupRemoved");
             StartupBar.Message = string.Empty;
             StartupBar.Severity = InfoBarSeverity.Success;

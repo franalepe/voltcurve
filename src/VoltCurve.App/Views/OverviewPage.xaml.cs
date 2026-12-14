@@ -1,5 +1,7 @@
+using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
+using VoltCurve.App.Services;
 using VoltCurve.App.ViewModels;
 
 namespace VoltCurve.App.Views;
@@ -18,4 +20,6 @@ public sealed partial class OverviewPage : Page
     protected override void OnNavigatedTo(NavigationEventArgs e) => ViewModel.StartSampling();
 
     protected override void OnNavigatedFrom(NavigationEventArgs e) => ViewModel.StopSampling();
+
+    private void GoProfiles_Click(object sender, RoutedEventArgs e) => AppNavigation.Go("profiles");
 }

@@ -17,14 +17,17 @@ public sealed partial class MainWindow : Window
     private static readonly Dictionary<string, Type> Pages = new()
     {
         ["overview"] = typeof(OverviewPage),
+        ["profiles"] = typeof(ProfilesPage),
         ["optimize"] = typeof(OptimizePage),
         ["results"] = typeof(ResultsPage),
         ["settings"] = typeof(SettingsPage),
     };
 
     private readonly GpuSession session = GpuSession.Current;
+    private readonly OverlayController overlay;
     private bool closeConfirmed;
     private bool closing;
+    private bool exitRequested;
 
     public MainWindow()
     {
@@ -37,8 +40,18 @@ public sealed partial class MainWindow : Window
         Dialogs.WindowId = AppWindow.Id;
         ApplyInitialSize();
 
+        overlay = OverlayController.Create(session);
+        overlay.ShowMainWindowRequested += RestoreFromTray;
+        overlay.MinimizeToTrayRequested += HideToTray;
+        overlay.ExitRequested += ExitFromTray;
+
         AppWindow.Closing += OnClosing;
-        Closed += (_, _) => session.Dispose();
+        AppWindow.Changed += OnAppWindowChanged;
+        Closed += (_, _) =>
+        {
+            overlay.Dispose();
+            session.Dispose();
+        };
         AppNavigation.Requested += Navigate;
         ((FrameworkElement)Content).Loaded += OnContentLoaded;
         foreach (var item in Navigation.MenuItems.Concat(Navigation.FooterMenuItems).OfType<NavigationViewItem>())
@@ -82,6 +95,37 @@ public sealed partial class MainWindow : Window
 
     [DllImport("user32.dll")]
     private static extern uint GetDpiForWindow(IntPtr hwnd);
+
+    [DllImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool SetForegroundWindow(IntPtr hwnd);
+
+    private void OnAppWindowChanged(AppWindow sender, AppWindowChangedEventArgs args)
+    {
+        if (args.DidPresenterChange
+            && AppWindow.Presenter is OverlappedPresenter { State: OverlappedPresenterState.Minimized }
+            && overlay.IsVisible && overlay.Settings.MinimizeToTray)
+        {
+            AppWindow.Hide();
+        }
+    }
+
+    private void HideToTray() => AppWindow.Hide();
+
+    private void RestoreFromTray()
+    {
+        AppWindow.Show();
+        if (AppWindow.Presenter is OverlappedPresenter { State: OverlappedPresenterState.Minimized } presenter)
+            presenter.Restore();
+        _ = SetForegroundWindow(WinRT.Interop.WindowNative.GetWindowHandle(this));
+    }
+
+    private void ExitFromTray()
+    {
+        exitRequested = true;
+        if (!AppWindow.IsVisible) AppWindow.Show();
+        Close();
+    }
 
     private async void OnContentLoaded(object sender, RoutedEventArgs e)
     {
@@ -188,6 +232,13 @@ public sealed partial class MainWindow : Window
     /// <summary>While an operation runs the window closes only after the user confirms and the original offsets are restored.</summary>
     private async void OnClosing(AppWindow sender, AppWindowClosingEventArgs args)
     {
+        if (!exitRequested && !closeConfirmed && !session.IsBusy && overlay.IsVisible && overlay.Settings.MinimizeToTray)
+        {
+            args.Cancel = true;
+            AppWindow.Hide();
+            return;
+        }
+
         if (closeConfirmed || !session.IsBusy) return;
         args.Cancel = true;
         if (closing) return;

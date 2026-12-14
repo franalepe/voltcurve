@@ -1,36 +1,47 @@
 # VoltCurve
 
-Undervolt automático para tarjetas NVIDIA RTX en Windows, pensado para que cualquier persona pueda bajar temperaturas y consumo sin editar la curva de voltaje a mano.
+Optimizador automático de undervolt para tarjetas gráficas **NVIDIA** en Windows 10/11, con perfiles propios, persistencia al iniciar sesión sin depender de MSI Afterburner y un overlay compacto de rendimiento.
 
-Estado: fork en desarrollo. La base es RTX Auto Curve Optimizer de Steffen Mohring, licencia MIT. La interfaz, el asistente y la recuperación se están adaptando para VoltCurve.
+> Base: fork de *RTX Auto Curve Optimizer* (Steffen Mohring, licencia MIT). Ver `LICENSE` y `NOTICE.md`.
 
-## Qué hace la base
+## Qué incluye
 
-- Lee la curva de voltaje y frecuencia de la tarjeta.
-- Mide el rendimiento de fábrica y busca el voltaje mínimo estable.
-- Verifica cada prueba con un test de estrés que detecta errores de cálculo, no solo caídas de FPS.
-- Genera propuestas de rendimiento, eficiencia y consumo.
-- Registra cada intento y recupera el estado si el PC se cuelga.
-- Puede guardar el resultado en un perfil de MSI Afterburner.
+- **Optimización automática de curva V/F:** mide el rendimiento de fábrica y busca el reloj máximo estable por voltaje usando una prueba de estrés DirectX 12 que detecta errores de cálculo en milisegundos.
+- **Perfiles propios y cambio en 1 clic:** pestaña **Perfiles** para alternar entre curvas guardadas, volver a **Fábrica (Stock)** y ver el **Plan activo** desde **Resumen**.
+- **Persistencia nativa al inicio de Windows:** guarda tu curva y crea una tarea programada con privilegios elevados (`VoltCurve Apply Profile`) para reaplicarla al iniciar sesión **sin usar MSI Afterburner**.
+- **Overlay estilo NVIDIA (`Ctrl+Shift+O`):** tarjeta flotante compacta (*click-through*) con **FPS reales** (ETW pasivo de Windows, sin inyectar DLLs y compatible con anti-cheats), temperatura (`°C`), consumo (`W`), uso de CPU (`%`), reloj (`MHz`) y voltaje (`mV`), más icono en la bandeja del sistema.
+- **Registro de artefactos y recuperación ante cuelgues:** botón *"Vi un problema"* durante las pruebas para excluir voltajes inestables y restauración automática de offsets si ocurre un reinicio o cuelgue.
+- **Interfaz bilingüe:** Español e Inglés (configurable en **Ajustes**).
 
-## Requisitos
+## Compatibilidad
 
-- Windows 10 (1809 o posterior) o Windows 11, 64 bits.
-- NVIDIA RTX 20, 30, 40 o 50 de escritorio. Las laptops pueden tener la curva bloqueada por el fabricante.
-- .NET 10 SDK solo para compilar. El ejecutable publicado no necesita el SDK.
-- Permisos de administrador para escribir la curva.
+- **Sistema operativo:** Windows 10 (1809 o posterior) o Windows 11 de 64 bits.
+- **GPU soportada:** **Solo NVIDIA** (arquitecturas RTX con control de curva V/F vía NVAPI/NVML; probado en RTX 2060 de escritorio y RTX 5050 Laptop).
+  - **No compatible con AMD ni Intel Arc** (usa APIs nativas exclusivas de NVIDIA).
+  - En algunas laptops el fabricante puede bloquear la edición de la curva V/F desde el BIOS/driver.
+- **Permisos:** requiere ejecutarse como **Administrador** para modificar la curva en el driver y capturar FPS por ETW.
 
-## Compilar
+## Cómo usar (versión portable)
+
+1. Descarga el archivo `VoltCurve-win-x64.zip` desde la sección **Releases** de GitHub.
+2. Descomprímelo en una carpeta fija (por ejemplo `C:\Apps\VoltCurve\`). **No necesita instalar .NET** (incluye todo lo necesario).
+3. Ejecuta `VoltCurve.App.exe` (aceptando el permiso de Administrador) y opcionalmente crea un acceso directo en el Escritorio.
+4. En **Overlay de rendimiento (FPS)** (en **Ajustes**) o con **`Ctrl+Shift+O`** activas/ocultas el contador en juegos en modo *Sin bordes* o *Ventana*.
+
+## Compilar desde el código fuente
+
+Requiere **.NET 10 SDK** en Windows x64:
 
 ```powershell
-C:\Users\Frank\.dotnet\dotnet.exe build .\VoltCurve.slnx -c Release
+dotnet build .\VoltCurve.slnx -c Release
+dotnet test .\VoltCurve.slnx -c Release --filter "Category!=Gpu"
 ```
 
-El ejecutable de la interfaz queda en `src\VoltCurve.App\bin\x64\Release\net10.0-windows10.0.26100.0\win-x64\`. La herramienta de línea de comandos queda en `src\VoltCurve.Cli\bin\Release\net10.0-windows\`.
+El binario autocontenido queda en `src\VoltCurve.App\bin\x64\Release\net10.0-windows10.0.26100.0\win-x64\`.
 
-## Seguridad
+## Advertencia de seguridad
 
-El undervolt no sube el voltaje, pero un perfil inestable puede hacer que el driver se reinicie o que el PC se congele. Guardá tu trabajo antes de probar. Usá los perfiles con margen y validalos en tus juegos antes de dejarlos fijos.
+El undervolt no incrementa el voltaje de la GPU, pero una frecuencia demasiado alta para un voltaje bajo puede provocar reinicios del controlador o congelamientos temporales. Guarda tu trabajo antes de ejecutar pruebas de estrés y valida cada perfil en tus juegos antes de dejarlo fijo al inicio. Úsalo bajo tu propia responsabilidad.
 
 ## Licencia
 

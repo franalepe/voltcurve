@@ -9,6 +9,7 @@
   <data name="AppTitle" xml:space="preserve"><value>VoltCurve</value></data>
   <data name="AppTitleBar.Title" xml:space="preserve"><value>VoltCurve</value></data>
   <data name="NavOverview.Content" xml:space="preserve"><value>Resumen</value></data>
+  <data name="NavProfiles.Content" xml:space="preserve"><value>Perfiles</value></data>
   <data name="NavOptimize.Content" xml:space="preserve"><value>Optimizar</value></data>
   <data name="NavResults.Content" xml:space="preserve"><value>Resultados</value></data>
   <data name="NavSettings.Content" xml:space="preserve"><value>Ajustes</value></data>
@@ -210,7 +211,8 @@
   <data name="ResultsShiftHint.Text" xml:space="preserve"><value>Desplazamiento: + sube (cada voltaje hasta el reloj medido bajo carga), − baja. Límite de reloj: más bajo corta la curva arriba, más alto mueve el tope a un voltaje mayor (hasta el reloj medido más alto); también haciendo clic en el gráfico. Aplicar, Guardar y Exportar usan el resultado.</value></data>
   <data name="ResultsClockLimit.Header" xml:space="preserve"><value>Límite de reloj</value></data>
   <data name="ResultsValidate.Content" xml:space="preserve"><value>Validar</value></data>
-  <data name="ResultsSave.Content" xml:space="preserve"><value>Guardar en Afterburner (opcional)</value></data>
+  <data name="ResultsSave.Content" xml:space="preserve"><value>Afterburner</value></data>
+  <data name="ResultsSaveLibrary.Content" xml:space="preserve"><value>Guardar en Perfiles</value></data>
   <data name="ResultsExport.Content" xml:space="preserve"><value>Exportar</value></data>
   <data name="ResultsExportJson.Text" xml:space="preserve"><value>JSON</value></data>
   <data name="ResultsExportCsv.Text" xml:space="preserve"><value>CSV</value></data>
@@ -327,6 +329,70 @@ Copia de seguridad del archivo anterior: {1}</value></data>
   <data name="SettingsStartupRemoveConfirm" xml:space="preserve"><value>Quitar</value></data>
   <data name="SettingsStartupRemoved" xml:space="preserve"><value>El perfil se quitó del inicio de Windows.</value></data>
   <data name="SettingsStartupRemoveFailed" xml:space="preserve"><value>No se pudo quitar el perfil del inicio</value></data>
+  <data name="SettingsOverlayHeader.Text" xml:space="preserve"><value>Overlay de rendimiento (FPS)</value></data>
+  <data name="SettingsOverlayDescription.Text" xml:space="preserve"><value>Muestra una tarjeta compacta estilo NVIDIA sobre juegos en modo Sin bordes o Ventana con FPS reales (vía ETW sin inyectar DLLs, compatible con anti-cheats), temperatura, watts, uso de CPU, reloj y voltaje. Atajo global: Ctrl+Shift+O.</value></data>
+  <data name="SettingsOverlaySwitch.Header" xml:space="preserve"><value>Mostrar overlay (Ctrl+Shift+O)</value></data>
+  <data name="SettingsOverlaySwitch.OnContent" xml:space="preserve"><value>Activado</value></data>
+  <data name="SettingsOverlaySwitch.OffContent" xml:space="preserve"><value>Desactivado</value></data>
+  <data name="SettingsOverlayCorner.Header" xml:space="preserve"><value>Esquina</value></data>
+  <data name="SettingsOverlayCornerTopRight.Content" xml:space="preserve"><value>Arriba a la derecha</value></data>
+  <data name="SettingsOverlayCornerTopLeft.Content" xml:space="preserve"><value>Arriba a la izquierda</value></data>
+  <data name="SettingsOverlayCornerBottomRight.Content" xml:space="preserve"><value>Abajo a la derecha</value></data>
+  <data name="SettingsOverlayCornerBottomLeft.Content" xml:space="preserve"><value>Abajo a la izquierda</value></data>
+  <data name="SettingsOverlayScale.Header" xml:space="preserve"><value>Tamaño</value></data>
+  <data name="SettingsOverlayScaleSmall.Content" xml:space="preserve"><value>Pequeño</value></data>
+  <data name="SettingsOverlayScaleNormal.Content" xml:space="preserve"><value>Normal</value></data>
+  <data name="SettingsOverlayScaleLarge.Content" xml:space="preserve"><value>Grande</value></data>
+  <data name="SettingsOverlayTraySwitch.Header" xml:space="preserve"><value>Minimizar a la bandeja del sistema con el overlay activo</value></data>
+  <data name="SettingsOverlayTraySwitch.OnContent" xml:space="preserve"><value>Activado</value></data>
+  <data name="SettingsOverlayTraySwitch.OffContent" xml:space="preserve"><value>Desactivado</value></data>
+  <data name="SettingsOverlayMinimizeNow.Content" xml:space="preserve"><value>Minimizar a la bandeja</value></data>
+  <data name="Tray_Open" xml:space="preserve"><value>Abrir VoltCurve</value></data>
+  <data name="Tray_ShowOverlay" xml:space="preserve"><value>Mostrar overlay (Ctrl+Shift+O)</value></data>
+  <data name="Tray_HideOverlay" xml:space="preserve"><value>Ocultar overlay (Ctrl+Shift+O)</value></data>
+  <data name="Tray_Exit" xml:space="preserve"><value>Salir</value></data>
+
+  <!-- Profiles & Active Plan -->
+  <data name="OverviewActiveProfileLabel.Text" xml:space="preserve"><value>Plan activo:</value></data>
+  <data name="OverviewManageProfiles.Content" xml:space="preserve"><value>Cambiar perfil</value></data>
+  <data name="Overview_StartupActiveNote" xml:space="preserve"><value>Este perfil se aplica automáticamente al iniciar Windows.</value></data>
+  <data name="Overview_StartupOtherNote" xml:space="preserve"><value>Activo temporalmente. Al iniciar Windows se aplicará "{0}".</value></data>
+  <data name="Overview_StartupNoneNote" xml:space="preserve"><value>Sin perfil guardado para el inicio de Windows.</value></data>
+  <data name="ProfilesTitle.Text" xml:space="preserve"><value>Perfiles</value></data>
+  <data name="ProfilesActiveHeader.Text" xml:space="preserve"><value>En uso ahora en la GPU</value></data>
+  <data name="ProfilesStartupBadge.Text" xml:space="preserve"><value>Al iniciar Windows</value></data>
+  <data name="ProfilesRestoreStock.Content" xml:space="preserve"><value>Restaurar fábrica (Stock)</value></data>
+  <data name="ProfilesEmptyTitle.Text" xml:space="preserve"><value>Aún no tienes perfiles guardados</value></data>
+  <data name="ProfilesEmptyText.Text" xml:space="preserve"><value>Guarda las curvas que más te gusten desde Resultados (incluso ajustadas con los deslizadores) para cambiar entre ellas aquí en un solo clic.</value></data>
+  <data name="ProfilesGoResults.Content" xml:space="preserve"><value>Ir a Resultados</value></data>
+  <data name="ProfilesSavedHeader.Text" xml:space="preserve"><value>Tus perfiles guardados</value></data>
+  <data name="ProfilesActiveBadge.Text" xml:space="preserve"><value>Activo</value></data>
+  <data name="ProfilesStartupShortBadge.Text" xml:space="preserve"><value>Inicio</value></data>
+  <data name="ProfilesApply.Content" xml:space="preserve"><value>Aplicar ahora</value></data>
+  <data name="ProfilesSetStartup.Content" xml:space="preserve"><value>Usar al iniciar Windows</value></data>
+  <data name="ProfilesDelete.Content" xml:space="preserve"><value>Eliminar</value></data>
+  <data name="ProfilesAddFromResults.Content" xml:space="preserve"><value>Crear desde Resultados</value></data>
+  <data name="Profiles_StartupAssigned" xml:space="preserve"><value>Inicio de Windows: {0}</value></data>
+  <data name="Profiles_StartupNone" xml:space="preserve"><value>Inicio de Windows: ninguno</value></data>
+  <data name="Profiles_PointMismatch" xml:space="preserve"><value>Este perfil no coincide con la cantidad de puntos de la GPU actual.</value></data>
+  <data name="Profiles_AppliedMessage" xml:space="preserve"><value>El perfil "{0}" está activo ahora mismo en la GPU.</value></data>
+  <data name="Profiles_DeleteTitle" xml:space="preserve"><value>Eliminar perfil</value></data>
+  <data name="Profiles_DeleteMessage" xml:space="preserve"><value>Se eliminará "{0}" de tu lista de perfiles guardados. La curva actual en la GPU no cambia.</value></data>
+  <data name="Profiles_DeleteConfirm" xml:space="preserve"><value>Eliminar</value></data>
+  <data name="Profiles_DeletedMessage" xml:space="preserve"><value>Se eliminó el perfil "{0}".</value></data>
+  <data name="Profiles_DeleteFailedTitle" xml:space="preserve"><value>No se pudo eliminar el perfil</value></data>
+  <data name="Profiles_StockAppliedMessage" xml:space="preserve"><value>La GPU volvió a su curva de fábrica (Stock).</value></data>
+  <data name="Profile_Stock" xml:space="preserve"><value>Fábrica (Stock)</value></data>
+  <data name="Profile_Custom" xml:space="preserve"><value>Curva personalizada</value></data>
+  <data name="Profile_Unknown" xml:space="preserve"><value>Desconocido</value></data>
+  <data name="Profile_DetailBasic" xml:space="preserve"><value>Tope en {0}, {1}</value></data>
+  <data name="Profile_DetailFull" xml:space="preserve"><value>Tope en {0}, {1} · ~{2} · {3} de fábrica</value></data>
+  <data name="SaveLibrary_Title" xml:space="preserve"><value>Guardar en Perfiles</value></data>
+  <data name="SaveLibrary_Save" xml:space="preserve"><value>Guardar</value></data>
+  <data name="SaveLibrary_NameHeader" xml:space="preserve"><value>Nombre del perfil</value></data>
+  <data name="SaveLibrary_EmptyError" xml:space="preserve"><value>Escribe un nombre para el perfil.</value></data>
+  <data name="SaveLibrary_SavedTitle" xml:space="preserve"><value>Perfil guardado</value></data>
+  <data name="SaveLibrary_SavedMessage" xml:space="preserve"><value>"{0}" se añadió a la pestaña Perfiles. Ya puedes aplicarlo desde allí en un clic.</value></data>
 
   <!-- Crash recovery -->
   <data name="Recovery_Title" xml:space="preserve"><value>Se encontró una optimización sin terminar</value></data>

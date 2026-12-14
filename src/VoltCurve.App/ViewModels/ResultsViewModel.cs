@@ -440,6 +440,7 @@ public sealed partial class ResultsViewModel : ObservableObject
         ValidateCommand.NotifyCanExecuteChanged();
         RestoreCommand.NotifyCanExecuteChanged();
         SaveCommand.NotifyCanExecuteChanged();
+        SaveToLibraryCommand.NotifyCanExecuteChanged();
         SaveStartupCommand.NotifyCanExecuteChanged();
         ExportJsonCommand.NotifyCanExecuteChanged();
         ExportCsvCommand.NotifyCanExecuteChanged();
@@ -598,6 +599,48 @@ public sealed partial class ResultsViewModel : ObservableObject
         }
     }
 
+    /// <summary>Saves the selected curve into VoltCurve's own profile library so it can be applied in one click from Profiles.</summary>
+    [RelayCommand(CanExecute = nameof(CanUseSelection))]
+    private async Task SaveToLibraryAsync()
+    {
+        var card = SelectedCard!;
+        var proposal = Selected!;
+        var stock = result!.Stock;
+        var gpu = session.Gpu!;
+        var est = ProposalBuilder.Estimate(stock, result.Anchors, proposal.Offsets);
+        var suggested = ShiftStep == 0 && Math.Abs(ClockLimitMhz - Peak(stock, card.Proposal.Offsets).Khz / 1000.0) < 1
+            ? card.Title
+            : $"{card.Title} ({Fmt.UvAsMv(est.CapVoltageUv)}, {Fmt.Watts(est.PowerW)})";
+        var summary = Loc.Format("Profile_DetailFull",
+            Fmt.UvAsMv(est.CapVoltageUv), Fmt.KhzAsMhz(est.TopKhz),
+            Fmt.Watts(est.PowerW), Fmt.Percent(est.RelativePerformance));
+
+        var dialog = new NameProfileDialog(suggested, summary);
+        if (await Dialogs.ShowAsync(dialog) != ContentDialogResult.Primary) return;
+
+        var saved = new SavedProfile(
+            Guid.NewGuid().ToString("N"),
+            dialog.ProfileName,
+            gpu.Identity.Name, gpu.Identity.DeviceId, gpu.Identity.SubsystemId, gpu.Identity.BusNumber,
+            est.CapVoltageUv, est.TopKhz, est.PowerW, est.RelativePerformance,
+            proposal.CapAnchor.AvgTemperatureC, proposal.Validated,
+            [.. stock.Points.Select(p => p.VoltageUv)],
+            [.. stock.Points.Select(p => p.StockKhz)],
+            [.. proposal.Offsets.OffsetsKhz],
+            DateTimeOffset.Now);
+
+        try
+        {
+            await Task.Run(() => ProfileLibraryStore.Save(saved));
+            ShowStatus(InfoBarSeverity.Success, Loc.Get("SaveLibrary_SavedTitle"),
+                Loc.Format("SaveLibrary_SavedMessage", saved.Name));
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
+        {
+            ShowStatus(InfoBarSeverity.Error, Loc.Get("Results_SaveFailedTitle"), ex.Message);
+        }
+    }
+
     /// <summary>
     /// Saves the selected curve as VoltCurve's own startup profile, installs the elevated logon task and applies
     /// the curve now. Nothing here reads or writes Afterburner files.
@@ -624,6 +667,10 @@ public sealed partial class ResultsViewModel : ObservableObject
             {
                 StartupTask.Install();
                 StartupProfileStore.Save(profile);
+                ProfileLibraryStore.Save(SavedProfile.FromStartupProfile(profile) with
+                {
+                    ExpectedTemperatureC = proposal.CapAnchor.AvgTemperatureC,
+                });
                 try
                 {
                     gpu.ApplyOffsets(proposal.Offsets);
@@ -635,6 +682,7 @@ public sealed partial class ResultsViewModel : ObservableObject
                 }
             }));
 
+            ProfileLibraryStore.NotifyChanged();
             if (applied.Ok)
             {
                 session.NotifyOffsetsChanged();

@@ -50,6 +50,49 @@
             </Border>
 
             <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel Spacing="10">
+                    <TextBlock x:Uid="SettingsOverlayHeader" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                    <TextBlock
+                        x:Uid="SettingsOverlayDescription"
+                        Style="{StaticResource SecondaryTextStyle}"
+                        TextWrapping="Wrap" />
+                    <ToggleSwitch
+                        x:Name="OverlaySwitch"
+                        x:Uid="SettingsOverlaySwitch"
+                        Toggled="OverlaySwitch_Toggled" />
+                    <StackPanel Orientation="Horizontal" Spacing="16">
+                        <ComboBox
+                            x:Name="OverlayCornerBox"
+                            x:Uid="SettingsOverlayCorner"
+                            MinWidth="190"
+                            SelectionChanged="OverlayCombo_SelectionChanged">
+                            <ComboBoxItem x:Uid="SettingsOverlayCornerTopRight" Tag="TopRight" />
+                            <ComboBoxItem x:Uid="SettingsOverlayCornerTopLeft" Tag="TopLeft" />
+                            <ComboBoxItem x:Uid="SettingsOverlayCornerBottomRight" Tag="BottomRight" />
+                            <ComboBoxItem x:Uid="SettingsOverlayCornerBottomLeft" Tag="BottomLeft" />
+                        </ComboBox>
+                        <ComboBox
+                            x:Name="OverlayScaleBox"
+                            x:Uid="SettingsOverlayScale"
+                            MinWidth="150"
+                            SelectionChanged="OverlayCombo_SelectionChanged">
+                            <ComboBoxItem x:Uid="SettingsOverlayScaleSmall" Tag="Small" />
+                            <ComboBoxItem x:Uid="SettingsOverlayScaleNormal" Tag="Normal" />
+                            <ComboBoxItem x:Uid="SettingsOverlayScaleLarge" Tag="Large" />
+                        </ComboBox>
+                    </StackPanel>
+                    <ToggleSwitch
+                        x:Name="MinimizeToTraySwitch"
+                        x:Uid="SettingsOverlayTraySwitch"
+                        Toggled="OverlayTray_Toggled" />
+                    <Button
+                        x:Name="MinimizeToTrayButton"
+                        x:Uid="SettingsOverlayMinimizeNow"
+                        Click="MinimizeToTray_Click" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBorderStyle}">
                 <StackPanel Spacing="8">
                     <TextBlock x:Uid="SettingsStartupHeader" Style="{StaticResource BodyStrongTextBlockStyle}" />
                     <TextBlock x:Uid="SettingsStartupDescription" Style="{StaticResource SecondaryTextStyle}" />

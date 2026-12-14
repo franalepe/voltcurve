@@ -26,11 +26,28 @@ public sealed partial class OverviewViewModel : ObservableObject
         GpuName = string.Empty;
         DriverText = string.Empty;
         ErrorText = string.Empty;
+        ActiveProfileName = string.Empty;
+        ActiveProfileDetail = string.Empty;
+        ActiveProfileStartupNote = string.Empty;
         session.SessionChanged += Refresh;
+        session.OffsetsChanged += RefreshActiveProfile;
+        ProfileLibraryStore.Changed += () => session.Dispatcher.TryEnqueue(RefreshActiveProfile);
         Refresh();
     }
 
     public TelemetryTiles Tiles { get; }
+
+    [ObservableProperty]
+    public partial string ActiveProfileName { get; set; }
+
+    [ObservableProperty]
+    public partial string ActiveProfileDetail { get; set; }
+
+    [ObservableProperty]
+    public partial string ActiveProfileStartupNote { get; set; }
+
+    [ObservableProperty]
+    public partial bool ActiveProfileIsStartup { get; set; }
 
     [ObservableProperty]
     public partial string GpuName { get; set; }
@@ -89,7 +106,44 @@ public sealed partial class OverviewViewModel : ObservableObject
         }
 
         latest = null;
+        UpdateActiveProfileInfo();
         BuildChart();
+    }
+
+    private void RefreshActiveProfile()
+    {
+        try
+        {
+            offsets = session.Gpu?.ReadOffsets();
+        }
+        catch (GpuControlException)
+        {
+        }
+
+        UpdateActiveProfileInfo();
+        BuildChart();
+    }
+
+    private void UpdateActiveProfileInfo()
+    {
+        if (session.Gpu is not { } gpu || session.Stock is not { } stock)
+        {
+            ActiveProfileName = string.Empty;
+            ActiveProfileDetail = string.Empty;
+            ActiveProfileStartupNote = string.Empty;
+            ActiveProfileIsStartup = false;
+            return;
+        }
+
+        var info = ActiveProfileMatcher.Describe(gpu.Identity, stock, offsets, session.LastResult);
+        ActiveProfileName = info.Name;
+        ActiveProfileDetail = info.Detail;
+        ActiveProfileIsStartup = info.IsStartupMatch;
+        ActiveProfileStartupNote = info.IsStartupMatch
+            ? Loc.Get("Overview_StartupActiveNote")
+            : info.StartupProfileName is { } sName
+                ? Loc.Format("Overview_StartupOtherNote", sName)
+                : Loc.Get("Overview_StartupNoneNote");
     }
 
     /// <summary>Starts the 1 s sampling timer; call when the page becomes visible.</summary>
@@ -145,7 +199,11 @@ public sealed partial class OverviewViewModel : ObservableObject
             }
 
             if (current is not null && !current.OffsetsKhz.SequenceEqual(offsets?.OffsetsKhz ?? []))
+            {
                 offsets = current;
+                UpdateActiveProfileInfo();
+            }
+
             BuildChart();
         }
         finally
