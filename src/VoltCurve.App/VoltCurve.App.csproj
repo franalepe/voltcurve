@@ -17,6 +17,8 @@
     <DefaultLanguage>es</DefaultLanguage>
     <ApplicationIcon>Assets\AppIcon.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- Not publishing NativeAOT/trimmed; newer CsWinRT analyzers flag collection expressions on IReadOnlyList/IEnumerable. -->
+    <NoWarn>$(NoWarn);CsWinRT1032</NoWarn>
   </PropertyGroup>
 
   <!-- Development switch: -p:DevAsInvoker=true builds an unelevated (asInvoker) variant into bin\dev\ with its own obj\dev\. -->
