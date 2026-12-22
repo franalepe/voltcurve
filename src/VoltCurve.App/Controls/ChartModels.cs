@@ -37,6 +37,7 @@ public sealed class ChartSeries
     public static (double Min, double Max) VoltageRange(StockCurve stock)
     {
         var points = stock.Points;
+        if (points.Count == 0) return (700, 1100);
         var floor = points.Min(p => p.StockKhz);
         var rising = points.FirstOrDefault(p => p.StockKhz > floor + 500_000);
         var min = rising.VoltageUv == 0 ? points[0].VoltageUv / 1000.0 : rising.VoltageUv / 1000.0 - 15;

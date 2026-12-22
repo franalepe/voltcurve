@@ -5,6 +5,12 @@ namespace VoltCurve.Hardware;
 /// <summary>NVIDIA GPU control through private NVAPI (V/F curve) and NVML (telemetry); thread-safe.</summary>
 public sealed class NvidiaGpu : IGpuControl
 {
+    /// <summary>Maximum allowed read-back deviation (one 7.5 MHz GPCPLL bin, half of a 15 MHz search step).</summary>
+    public const int ReadbackToleranceKhz = 7_500;
+    private const int MinActiveBoostStockKhz = 600_000;
+    private const int OptimusWakeAttempts = 30;
+    private const int OptimusWakePollMs = 50;
+
     private readonly object _sync = new();
     private readonly NvApi _api;
     private nint _gpu;
@@ -51,7 +57,19 @@ public sealed class NvidiaGpu : IGpuControl
     {
         lock (_sync)
         {
-            return VfLayout.ToStockCurve(ReadGraphicsPoints());
+            var points = ReadGraphicsPoints();
+            // Optimus laptop dGPUs waking from D3cold can briefly report an empty or idle-collapsed V/F table.
+            for (var attempt = 0;
+                 attempt < OptimusWakeAttempts && (points.Count == 0 || points.Max(p => p.StockKhz) < MinActiveBoostStockKhz);
+                 attempt++)
+            {
+                Thread.Sleep(OptimusWakePollMs);
+                points = ReadGraphicsPoints();
+            }
+
+            if (points.Count == 0)
+                throw new GpuControlException("The GPU reported no graphics V/F curve points.");
+            return VfLayout.ToStockCurve(points);
         }
     }
 
@@ -90,7 +108,7 @@ public sealed class NvidiaGpu : IGpuControl
             var byIndex = applied.ToDictionary(p => p.Index, p => p.OffsetKhz);
             for (var i = 0; i < points.Count; i++)
             {
-                if (Math.Abs(byIndex[points[i].Index] - expected[i]) > 1000)
+                if (Math.Abs(byIndex[points[i].Index] - expected[i]) > ReadbackToleranceKhz)
                     throw new GpuControlException(
                         $"The driver did not apply the curve (point {points[i].Index}: {byIndex[points[i].Index]} kHz instead of {expected[i]} kHz).");
             }
@@ -122,19 +140,23 @@ public sealed class NvidiaGpu : IGpuControl
             var d = _nvmlDevice;
             Nvml.Check(Nvml.nvmlDeviceGetClockInfo(d, Nvml.ClockGraphics, out var gfx), "nvmlDeviceGetClockInfo(graphics)");
             Nvml.Check(Nvml.nvmlDeviceGetTemperature(d, 0, out var temp), "nvmlDeviceGetTemperature");
-            Nvml.Check(Nvml.nvmlDeviceGetUtilizationRates(d, out var util), "nvmlDeviceGetUtilizationRates");
+            var utilGpu = Nvml.ReadOptionalUInt(() =>
+                ReadOptionalNvml(Nvml.nvmlDeviceGetUtilizationRates(d, out var util), util.Gpu, "nvmlDeviceGetUtilizationRates"));
 
             // Entry-level and laptop GPUs (such as GeForce MX450) often lack power sensors or specific NVML queries.
-            var mem = ReadOptionalNvml(Nvml.nvmlDeviceGetClockInfo(d, Nvml.ClockMemory, out var m), m, "nvmlDeviceGetClockInfo(memory)");
-            var powerMw = ReadOptionalNvml(Nvml.nvmlDeviceGetPowerUsage(d, out var pMw), pMw, "nvmlDeviceGetPowerUsage");
-            var limitMw = ReadOptionalNvml(Nvml.nvmlDeviceGetEnforcedPowerLimit(d, out var lMw), lMw, "nvmlDeviceGetEnforcedPowerLimit");
+            var mem = Nvml.ReadOptionalUInt(() =>
+                ReadOptionalNvml(Nvml.nvmlDeviceGetClockInfo(d, Nvml.ClockMemory, out var m), m, "nvmlDeviceGetClockInfo(memory)"));
+            var powerMw = Nvml.ReadOptionalUInt(() =>
+                ReadOptionalNvml(Nvml.nvmlDeviceGetPowerUsage(d, out var pMw), pMw, "nvmlDeviceGetPowerUsage"));
+            var limitMw = Nvml.ReadOptionalUInt(() =>
+                ReadOptionalNvml(Nvml.nvmlDeviceGetEnforcedPowerLimit(d, out var lMw), lMw, "nvmlDeviceGetEnforcedPowerLimit"));
             var reasons = Nvml.GetClockEventReasons(d);
             var voltageUv = _api.GetCoreVoltageUv(_gpu);
 
             return new Telemetry(
                 DateTimeOffset.UtcNow, (int)gfx, (int)mem, voltageUv,
                 powerMw / 1000.0, limitMw / 1000.0, (int)temp,
-                (int)util.Gpu, (ClockLimitReasons)reasons);
+                (int)utilGpu, (ClockLimitReasons)reasons);
         }
     }
 

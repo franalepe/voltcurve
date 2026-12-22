@@ -488,8 +488,12 @@ public sealed class ComputeStressTester : IStressTester
             }
         }
 
-        _ownsDevice = device is not null;
-        device ??= GraphicsDevice.GetDefault();
+        _ownsDevice = true;
+        if (device is null)
+        {
+            throw new InvalidOperationException("No hardware-accelerated NVIDIA DirectX 12 adapter is available.");
+        }
+
         _device = device;
         _deviceLostSignal.Reset();
         _deviceLostDetail = string.Empty;

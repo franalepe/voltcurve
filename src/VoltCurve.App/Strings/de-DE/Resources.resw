@@ -143,6 +143,7 @@
   <data name="Failure_None" xml:space="preserve"><value>Unbekannter Fehler.</value></data>
   <data name="Failure_GpuAccessDenied" xml:space="preserve"><value>Der Treiber hat die Änderung abgelehnt: Administratorrechte sind erforderlich.</value></data>
   <data name="Failure_GpuControlError" xml:space="preserve"><value>Der Treiber hat eine Kurvenänderung abgelehnt.</value></data>
+  <data name="Failure_CurveWriteUnsupported" xml:space="preserve"><value>Diese GPU oder das Laptop-BIOS sperrt Änderungen an der Spannungs-/Takt-Kurve (typisch bei OEM-Laptops und der GeForce-MX-Serie). Überwachung und FPS-Overlay stehen weiterhin zur Verfügung.</value></data>
   <data name="Failure_StockUnstable" xml:space="preserve"><value>Die GPU war schon mit der Serienkurve instabil.</value></data>
   <data name="Failure_NoUsableAnchors" xml:space="preserve"><value>Keine Stützspannung lieferte ein brauchbares Ergebnis.</value></data>
   <data name="Failure_SessionMismatch" xml:space="preserve"><value>Die Sitzung wurde auf einer anderen GPU aufgezeichnet.</value></data>

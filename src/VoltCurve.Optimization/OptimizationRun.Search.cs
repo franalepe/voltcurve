@@ -139,7 +139,7 @@ internal sealed partial class OptimizationRun
     /// </summary>
     private async Task<AnchorResult> ColdConfirmAsync(AnchorSlot slot, CurvePoint point, AnchorResult result, CancellationToken ct)
     {
-        if (!Settings.ColdConfirm) return result;
+        if (!Settings.ColdConfirm || result.AvgVoltageUv <= 0) return result;
         var stepKhz = Settings.StepMhz * 1000;
         var hotKhz = ProposalBuilder.ProvenKhz(result);
         if (result.MaxStableKhz - hotKhz < 2 * stepKhz) return result;
@@ -224,7 +224,9 @@ internal sealed partial class OptimizationRun
             var spec = new TestSpec(kind, slot.Index, slot.PointIndex, frequency, point.VoltageUv, offsets, segments, intensity, true);
             record = await ExecuteTestAsync(spec, ct).ConfigureAwait(false);
             if (record.Outcome != StressOutcome.Passed || record.Valid) break;
-            if (record.Telemetry is null || !TelemetryStats.VoltageBelowAnchor(record.Telemetry, point.VoltageUv)) break;
+            if (record.Telemetry is null
+                || !TelemetryStats.BelowOperatingPoint(record.Telemetry, frequency, point.VoltageUv, Settings.ThermalDerateAllowanceMhz))
+                break;
         }
 
         return record!;

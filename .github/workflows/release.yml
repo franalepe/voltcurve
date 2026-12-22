@@ -55,7 +55,7 @@ jobs:
             $iscc = 'C:\Program Files\Inno Setup 6\ISCC.exe'
           }
           $tag = '${{ github.ref_name }}'
-          $version = if ($tag -match '^v(.+)$') { $matches[1] } else { '0.2.1' }
+          $version = if ($tag -match '^v(.+)$') { $matches[1] } else { '0.2.2' }
           & $iscc "/DMyAppVersion=$version" 'tools\installer\VoltCurve.iss'
           if ($LASTEXITCODE -ne 0) { throw "ISCC failed with exit code $LASTEXITCODE" }
           Get-ChildItem 'dist' | Format-Table Name, Length
@@ -75,10 +75,11 @@ jobs:
             "## VoltCurve $tag (Windows x64)",
             '',
             '### Correcciones en esta versión',
-            '- **Compatibilidad mejorada con GPUs móviles / MX (ej. GeForce MX450):** los sensores opcionales de NVML/NVAPI que no existen en el hardware (`powerUsage`, `enforcedPowerLimit`, `clockEventReasons`, `memoryClock`, `coreVoltageUv`) ya no rompen la telemetría ni abortan el test; ahora degradan a `--`.',
-            '- **Calibración DX12 más suave:** inicia en 32 iteraciones para evitar picos/TDR en el primer probe de GPUs pequeñas (2 GB VRAM).',
-            '- **Diagnóstico real del worker:** guarda `stderr` en `%LOCALAPPDATA%\VoltCurve\worker.log` y muestra el error exacto si el proceso de prueba falla.',
-            '- **Mensajes claros ante bloqueo VBIOS (`NVAPI -104`).**',
+            '- **Mensajes NVAPI reales (`NvAPI_GetErrorMessage`):** traduce cualquier código NVAPI (como `-1`, `-5`, `-9`, `-104`, `-163`) al nombre oficial del driver en lugar de mostrar solo un número.',
+            '- **Detección real de VBIOS bloqueado (común en laptops Dell / GeForce MX450):** prueba la escritura de la curva al iniciar con un cambio mínimo seguro (`-15 MHz` en el último punto) y detecta tanto errores como escrituras ignoradas silenciosamente, mostrando un mensaje claro sin la falsa alarma de "No se pudieron restaurar los offsets originales".',
+            '- **Compatibilidad completa sin sensor de voltaje o potencia:** evita que el optimizador falle todos los anclajes con `VoltageBelowAnchor` cuando `ClientVoltRailsGetStatus` no está soportado (`0 mV`), omite `ColdConfirm` en ese caso y muestra `—` en lugar de `0,0 W`.',
+            '- **Tolerancia de readback y rango móvil:** ajusta la tolerancia de verificación a 7,5 MHz (un bin GPCPLL) y maneja límites de offset más estrechos sin abortar con `GpuUnresponsive`.',
+            '- **Arranque Optimus D3cold y worker más fiable:** espera brevemente si la GPU dedicada reporta una tabla V/F vacía/colapsada al despertar, evita que el watchdog oculte el error real si el worker falla antes de crear sesión, y exige un adaptador DX12 NVIDIA explícito.',
             '',
             '### Descarga (no requiere instalar .NET)',
             "- **Instalador recomendado (``VoltCurve-Setup-$tag.exe``):** instalación en 1 clic con opción para icono en el Escritorio y desinstalador.",

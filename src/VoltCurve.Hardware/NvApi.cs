@@ -8,6 +8,7 @@ namespace VoltCurve.Hardware;
 internal sealed unsafe partial class NvApi
 {
     private const uint IdInitialize = 0x0150E828;
+    private const uint IdGetErrorMessage = 0x6C2D048C;
     private const uint IdEnumPhysicalGpus = 0xE5AC921F;
     private const uint IdGetFullName = 0xCEEE8E9F;
     private const uint IdGetBusId = 0x1BE0B8E5;
@@ -52,8 +53,7 @@ internal sealed unsafe partial class NvApi
         _vfGetStatus = (delegate* unmanaged[Cdecl]<nint, byte*, int>)Query(IdVfGetStatus, "ClkVfPointsGetStatus");
         _vfGetControl = (delegate* unmanaged[Cdecl]<nint, byte*, int>)Query(IdVfGetControl, "ClkVfPointsGetControl");
         _vfSetControl = (delegate* unmanaged[Cdecl]<nint, byte*, int>)Query(IdVfSetControl, "ClkVfPointsSetControl");
-        _voltRailsGetStatus = (delegate* unmanaged[Cdecl]<nint, byte*, int>)Query(
-            IdVoltRailsGetStatus, "ClientVoltRailsGetStatus");
+        _voltRailsGetStatus = (delegate* unmanaged[Cdecl]<nint, byte*, int>)QueryInterface(IdVoltRailsGetStatus);
     }
 
     /// <summary>Loads nvapi64.dll, resolves all functions and calls NvAPI_Initialize.</summary>
@@ -79,13 +79,48 @@ internal sealed unsafe partial class NvApi
     public static void Check(int status, string function)
     {
         if (status == 0) return;
+        var detail = DescribeStatus(status);
         if (status == -137)
             throw new GpuAccessDeniedException(
-                $"{function} failed with NVAPI status -137 (invalid user privilege); run as administrator.");
-        if (status == -104)
-            throw new GpuControlException(
-                $"{function} failed with NVAPI status -104 (not supported by this GPU or laptop VBIOS).", status);
-        throw new GpuControlException($"{function} failed with NVAPI status {status}.", status);
+                $"{function} failed with NVAPI status {detail}; run as administrator.");
+        throw new GpuControlException($"{function} failed with NVAPI status {detail}.", status);
+    }
+
+    /// <summary>Formats an NVAPI status code with its symbolic driver message when available.</summary>
+    public static string DescribeStatus(int status)
+    {
+        try
+        {
+            var fn = (delegate* unmanaged[Cdecl]<int, byte*, int>)QueryInterface(IdGetErrorMessage);
+            if (fn != null)
+            {
+                var buffer = stackalloc byte[ShortStringSize];
+                buffer[0] = 0;
+                if (fn(status, buffer) == 0)
+                {
+                    var text = ReadAscii(buffer, ShortStringSize);
+                    if (!string.IsNullOrWhiteSpace(text))
+                        return $"{status} ({text})";
+                }
+            }
+        }
+        catch (DllNotFoundException)
+        {
+        }
+        catch (EntryPointNotFoundException)
+        {
+        }
+
+        return status switch
+        {
+            -1 => "-1 (NVAPI_ERROR)",
+            -5 => "-5 (NVAPI_INVALID_ARGUMENT)",
+            -9 => "-9 (NVAPI_INCOMPATIBLE_STRUCT_VERSION)",
+            -104 => "-104 (NVAPI_NOT_SUPPORTED)",
+            -137 => "-137 (NVAPI_INVALID_USER_PRIVILEGE)",
+            -163 => "-163 (NVAPI_NO_IMPLEMENTATION)",
+            _ => status.ToString(System.Globalization.CultureInfo.InvariantCulture),
+        };
     }
 
     /// <summary>Returns the physical GPU handles.</summary>
@@ -165,14 +200,13 @@ internal sealed unsafe partial class NvApi
     /// <summary>Returns the current core voltage in µV from ClientVoltRailsGetStatus, or 0 if unsupported by this GPU.</summary>
     public int GetCoreVoltageUv(nint gpu)
     {
+        if (_voltRailsGetStatus == null) return 0;
         var buffer = VfLayout.CreateBuffer(VfLayout.VoltRailsSize);
         int status;
         fixed (byte* p = buffer) status = _voltRailsGetStatus(gpu, p);
-        if (status == 0) return VfLayout.DecodeVoltageUv(buffer);
-        // Some entry-level/laptop GPUs (e.g. MX-series) do not expose voltage rails status.
-        if (status is -104 or -9) return 0;
-        Check(status, "ClientVoltRailsGetStatus");
-        return 0;
+        if (status != 0) return 0;
+        var uv = VfLayout.DecodeVoltageUv(buffer);
+        return uv is >= 100_000 and <= 2_000_000 ? uv : 0;
     }
 
     private static nint Query(uint id, string name)

@@ -185,7 +185,8 @@ public sealed class SessionRecovery(ISessionStore store, TimeProvider? timeProvi
         {
             try
             {
-                gpu.ApplyOffsets(session.OriginalOffsets);
+                if (!OptimizationRun.Matches(gpu.ReadOffsets(), session.OriginalOffsets))
+                    gpu.ApplyOffsets(session.OriginalOffsets);
             }
             catch (GpuControlException ex)
             {

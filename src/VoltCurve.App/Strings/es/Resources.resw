@@ -146,6 +146,7 @@
   <data name="Failure_None" xml:space="preserve"><value>Fallo desconocido.</value></data>
   <data name="Failure_GpuAccessDenied" xml:space="preserve"><value>El controlador rechazó el cambio: se requieren permisos de administrador.</value></data>
   <data name="Failure_GpuControlError" xml:space="preserve"><value>El controlador rechazó un cambio de curva.</value></data>
+  <data name="Failure_CurveWriteUnsupported" xml:space="preserve"><value>Esta GPU o el BIOS de la laptop bloquea la edición de la curva de voltaje/frecuencia (común en laptops Dell y serie GeForce MX). El monitoreo y el overlay de FPS/CPU/°C siguen disponibles.</value></data>
   <data name="Failure_StockUnstable" xml:space="preserve"><value>La GPU era inestable incluso con la curva de fábrica.</value></data>
   <data name="Failure_NoUsableAnchors" xml:space="preserve"><value>Ningún voltaje de prueba produjo un resultado usable.</value></data>
   <data name="Failure_SessionMismatch" xml:space="preserve"><value>La sesión se grabó en otra GPU.</value></data>

@@ -48,7 +48,18 @@ internal sealed partial class OptimizationRun
             total, spec.Segments[0].Pattern, spec.Intensity, startedAt);
         Update(s => s with { InFlight = inFlight });
         Report(new TestStarted(spec.AnchorIndex, spec.FrequencyKhz, total, spec.Kind));
-        await ApplyVerifiedAsync(spec.Offsets, ct).ConfigureAwait(false);
+        if (!await TryApplyVerifiedAsync(spec.Offsets, spec.CheckValidity, ct).ConfigureAwait(false))
+        {
+            var rejected = new TestRecord(
+                sequence, spec.Kind, spec.AnchorIndex, spec.PointIndex, spec.FrequencyKhz,
+                total, spec.Segments[0].Pattern, spec.Intensity,
+                StressOutcome.Passed, false, TimeSpan.Zero, 0, 0, null, startedAt,
+                "Curve offset exceeded the driver's allowed range.", false);
+            Update(s => s with { Tests = [.. s.Tests, rejected], InFlight = null });
+            Report(new TestFinished(rejected));
+            ReportEta();
+            return rejected;
+        }
 
         StressResult? first = null;
         List<Telemetry>? firstSamples = null;
@@ -97,13 +108,24 @@ internal sealed partial class OptimizationRun
         return record;
     }
 
-    /// <summary>Applies offsets and reads them back; a write the driver did not take triggers one reconnect, then aborts.</summary>
-    private async Task ApplyVerifiedAsync(CurveOffsets offsets, CancellationToken ct)
+    internal const int OffsetMatchToleranceKhz = 7_500;
+
+    /// <summary>
+    /// Applies offsets and reads them back; if an anchor test curve exceeds a narrower mobile driver offset range while
+    /// the GPU itself stays responsive, returns false so the search treats that frequency as invalid instead of dead.
+    /// </summary>
+    private async Task<bool> TryApplyVerifiedAsync(CurveOffsets offsets, bool allowRangeRejection, CancellationToken ct)
     {
-        if (TryApply(offsets)) return;
+        if (TryApply(offsets)) return true;
+        if (allowRangeRejection && Stock.Points.Count > 0 && TryApply(MinimalProbeOffsets()) && TryApply(StockOffsets))
+            return false;
+
         await ReconnectGpuAsync(ct).ConfigureAwait(false);
-        if (!TryApply(offsets))
-            throw new RunAbortException(OptimizationFailure.GpuUnresponsive, "The GPU did not take the test curve after reconnecting.");
+        if (TryApply(offsets)) return true;
+        if (allowRangeRejection && Stock.Points.Count > 0 && TryApply(MinimalProbeOffsets()) && TryApply(StockOffsets))
+            return false;
+
+        throw new RunAbortException(OptimizationFailure.GpuUnresponsive, "The GPU did not take the test curve after reconnecting.");
     }
 
     private bool TryApply(CurveOffsets offsets)
@@ -123,10 +145,11 @@ internal sealed partial class OptimizationRun
         }
     }
 
-    /// <summary>True if every read-back offset is within 1 MHz of the requested (clamped) one.</summary>
-    private static bool Matches(CurveOffsets actual, CurveOffsets expected) =>
+    /// <summary>True if every read-back offset is within one 7.5 MHz GPCPLL bin of the requested (clamped) one.</summary>
+    internal static bool Matches(CurveOffsets actual, CurveOffsets expected) =>
         actual.OffsetsKhz.Count == expected.OffsetsKhz.Count
-        && actual.OffsetsKhz.Zip(expected.OffsetsKhz).All(p => Math.Abs(p.First - Math.Clamp(p.Second, -CurveBuilder.MaxOffsetKhz, CurveBuilder.MaxOffsetKhz)) <= 1000);
+        && actual.OffsetsKhz.Zip(expected.OffsetsKhz).All(p =>
+            Math.Abs(p.First - Math.Clamp(p.Second, -CurveBuilder.MaxOffsetKhz, CurveBuilder.MaxOffsetKhz)) <= OffsetMatchToleranceKhz);
 
     /// <summary>Starts the stress run, samples telemetry every 250 ms until it ends, and returns both plus failed reads.</summary>
     private async Task<(StressResult Result, List<Telemetry> Samples, int ReadErrors)> RunSegmentAsync(

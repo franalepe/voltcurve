@@ -227,8 +227,10 @@ public static class ActiveProfileMatcher
                 var title = matchedProposal.Kind == ProposalKind.Anchor
                     ? Loc.Format("Proposal_Anchor", Fmt.UvAsMv(matchedProposal.CapAnchor.VoltageUv))
                     : Loc.Get("Proposal_" + matchedProposal.Kind);
-                var detail = Loc.Format("Profile_DetailFull", Fmt.UvAsMv(pUv), Fmt.KhzAsMhz(pKhz),
-                    Fmt.Watts(matchedProposal.ExpectedPowerW), Fmt.Percent(matchedProposal.ExpectedRelativePerformance));
+                var detail = matchedProposal.ExpectedPowerW > 0
+                    ? Loc.Format("Profile_DetailFull", Fmt.UvAsMv(pUv), Fmt.KhzAsMhz(pKhz),
+                        Fmt.Watts(matchedProposal.ExpectedPowerW), Fmt.Percent(matchedProposal.ExpectedRelativePerformance))
+                    : Loc.Format("Profile_DetailBasic", Fmt.UvAsMv(pUv), Fmt.KhzAsMhz(pKhz));
                 return new ActiveProfileInfo(title, detail, false, null, false, startupName);
             }
         }

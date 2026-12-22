@@ -146,6 +146,7 @@
   <data name="Failure_None" xml:space="preserve"><value>Unknown failure.</value></data>
   <data name="Failure_GpuAccessDenied" xml:space="preserve"><value>The driver refused the change: administrator rights are required.</value></data>
   <data name="Failure_GpuControlError" xml:space="preserve"><value>The driver rejected a curve change.</value></data>
+  <data name="Failure_CurveWriteUnsupported" xml:space="preserve"><value>This GPU or laptop VBIOS locks voltage/frequency curve editing (common on OEM laptops and GeForce MX series). Monitoring and the FPS/CPU/°C overlay remain available.</value></data>
   <data name="Failure_StockUnstable" xml:space="preserve"><value>The GPU was unstable even at the stock curve.</value></data>
   <data name="Failure_NoUsableAnchors" xml:space="preserve"><value>No anchor produced a usable result.</value></data>
   <data name="Failure_SessionMismatch" xml:space="preserve"><value>The session was recorded on a different GPU.</value></data>

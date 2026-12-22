@@ -530,7 +530,7 @@ public sealed partial class OptimizeViewModel : ObservableObject
                     ? Loc.Get("Result_CompletedNoProposal")
                     : Loc.Format("Result_Completed", Fmt.UvAsMv(recommended.CapAnchor.VoltageUv),
                         Fmt.KhzAsMhz(recommended.CapAnchor.RecommendedKhz), Fmt.Percent(recommended.ExpectedRelativePerformance),
-                        Fmt.Watts(recommended.ExpectedPowerW));
+                        Fmt.WattsOrPlaceholder(recommended.ExpectedPowerW, TileViewModel.Placeholder));
                 ShowResult(result.OffsetsRestored ? InfoBarSeverity.Success : InfoBarSeverity.Warning,
                     Loc.Get("Result_CompletedTitle"), message + restoreNote + issueNote, true);
                 break;

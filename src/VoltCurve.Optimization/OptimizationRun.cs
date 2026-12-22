@@ -159,7 +159,8 @@ internal sealed partial class OptimizationRun
             Report(new PhaseChanged(OptimizerPhase.Restoring));
             try
             {
-                gpu.ApplyOffsets(current);
+                if (!Matches(gpu.ReadOffsets(), current))
+                    gpu.ApplyOffsets(current);
             }
             catch (GpuControlException ex)
             {
@@ -172,12 +173,52 @@ internal sealed partial class OptimizationRun
     private async Task PrepareAsync(CancellationToken ct)
     {
         Report(new PhaseChanged(OptimizerPhase.Calibrating));
-        gpu.ApplyOffsets(StockOffsets);
+        VerifyAndApplyStockOffsets();
         await tester.CalibrateAsync(ct).ConfigureAwait(false);
 
         Report(new PhaseChanged(OptimizerPhase.WarmingUp));
         await RunStockTestAsync(TestKind.Warmup, StockOffsets, Settings.WarmupDuration, ct).ConfigureAwait(false);
         warmupDone = true;
+    }
+
+    /// <summary>
+    /// Verifies that the driver actually accepts V/F curve edits (catching locked laptop VBIOSes immediately, including
+    /// drivers that return NVAPI_OK while leaving offsets at zero) and sets <see cref="StockOffsets"/>.
+    /// </summary>
+    private void VerifyAndApplyStockOffsets()
+    {
+        if (Stock.Points.Count == 0)
+            throw new RunAbortException(OptimizationFailure.CurveWriteUnsupported, "The GPU reported no graphics V/F curve points.");
+
+        try
+        {
+            if (Matches(state.OriginalOffsets, StockOffsets))
+            {
+                var probe = MinimalProbeOffsets();
+                gpu.ApplyOffsets(probe);
+                if (!Matches(gpu.ReadOffsets(), probe))
+                    throw new GpuControlException("The driver ignored the V/F curve test write (offsets stayed at zero).");
+            }
+
+            gpu.ApplyOffsets(StockOffsets);
+            if (!Matches(gpu.ReadOffsets(), StockOffsets))
+                throw new GpuControlException("The driver did not apply the stock V/F curve.");
+        }
+        catch (GpuAccessDeniedException)
+        {
+            throw;
+        }
+        catch (GpuControlException ex)
+        {
+            throw new RunAbortException(OptimizationFailure.CurveWriteUnsupported, ex.Message);
+        }
+    }
+
+    private CurveOffsets MinimalProbeOffsets()
+    {
+        var probe = new int[Stock.Points.Count];
+        probe[^1] = -Math.Max(15, Settings.StepMhz) * 1000;
+        return new CurveOffsets(probe);
     }
 
     private async Task MeasureReferencesAsync(CancellationToken ct)
@@ -274,11 +315,27 @@ internal sealed partial class OptimizationRun
     {
         try
         {
+            if (Matches(gpu.ReadOffsets(), state.OriginalOffsets)) return true;
+        }
+        catch (GpuControlException)
+        {
+        }
+
+        try
+        {
             gpu.ApplyOffsets(state.OriginalOffsets);
-            return true;
+            return Matches(gpu.ReadOffsets(), state.OriginalOffsets);
         }
         catch (Exception ex)
         {
+            try
+            {
+                if (Matches(gpu.ReadOffsets(), state.OriginalOffsets)) return true;
+            }
+            catch (GpuControlException)
+            {
+            }
+
             Report(new Warning(WarningKind.RestoreFailed, ex.Message));
             return false;
         }

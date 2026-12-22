@@ -29,25 +29,38 @@ internal static class TelemetryStats
     }
 
     /// <summary>
-    /// True if the median voltage is on the anchor and the median clock is at most <see cref="ClockAboveToleranceMhz"/>
-    /// above and at most <paramref name="thermalDerateAllowanceMhz"/> below the target frequency.
+    /// True if the median voltage is on the anchor (when the GPU reports core voltage) and the median clock is at most
+    /// <see cref="ClockAboveToleranceMhz"/> above and at most <paramref name="thermalDerateAllowanceMhz"/> below the target frequency.
     /// </summary>
     public static bool IsValid(TelemetryAverages averages, int frequencyKhz, int anchorVoltageUv, int thermalDerateAllowanceMhz)
     {
         var clockOffsetMhz = averages.MedianClockMhz - frequencyKhz / 1000.0;
+        var voltageValid = averages.MedianVoltageUv <= 0
+                           || Math.Abs(averages.MedianVoltageUv - anchorVoltageUv) <= VoltageToleranceUv;
         return averages.SampleCount > 0
-               && Math.Abs(averages.MedianVoltageUv - anchorVoltageUv) <= VoltageToleranceUv
+               && voltageValid
                && clockOffsetMhz <= ClockAboveToleranceMhz
                && clockOffsetMhz >= -thermalDerateAllowanceMhz;
     }
 
+    /// <summary>
+    /// True when load reduction should be attempted: the GPU ran below the anchor voltage, or (on GPUs without a live
+    /// voltage sensor) ran more than <paramref name="thermalDerateAllowanceMhz"/> below the target clock.
+    /// </summary>
+    public static bool BelowOperatingPoint(
+        TelemetryAverages averages, int frequencyKhz, int anchorVoltageUv, int thermalDerateAllowanceMhz) =>
+        averages.SampleCount > 0
+        && (averages.MedianVoltageUv > 0
+            ? averages.MedianVoltageUv < anchorVoltageUv - VoltageToleranceUv
+            : averages.MedianClockMhz - frequencyKhz / 1000.0 < -thermalDerateAllowanceMhz);
+
     /// <summary>True if the median voltage is below the anchor tolerance (the GPU dropped to a lower point).</summary>
     public static bool VoltageBelowAnchor(TelemetryAverages averages, int anchorVoltageUv) =>
-        averages.SampleCount > 0 && averages.MedianVoltageUv < anchorVoltageUv - VoltageToleranceUv;
+        averages.SampleCount > 0 && averages.MedianVoltageUv > 0 && averages.MedianVoltageUv < anchorVoltageUv - VoltageToleranceUv;
 
     /// <summary>True if the median voltage is above the anchor tolerance (the test curve is not flat as intended).</summary>
     public static bool VoltageAboveAnchor(TelemetryAverages averages, int anchorVoltageUv) =>
-        averages.SampleCount > 0 && averages.MedianVoltageUv > anchorVoltageUv + VoltageToleranceUv;
+        averages.SampleCount > 0 && averages.MedianVoltageUv > 0 && averages.MedianVoltageUv > anchorVoltageUv + VoltageToleranceUv;
 
     private static double Median(IEnumerable<double> values)
     {

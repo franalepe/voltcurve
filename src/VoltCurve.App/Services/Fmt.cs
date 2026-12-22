@@ -18,6 +18,8 @@ public static class Fmt
 
     public static string Watts(double watts) => string.Format(CultureInfo.CurrentCulture, "{0:0.0} W", watts);
 
+    public static string WattsOrPlaceholder(double watts, string placeholder = "–") => watts > 0 ? Watts(watts) : placeholder;
+
     public static string Celsius(double c) => string.Format(CultureInfo.CurrentCulture, "{0:0} °C", c);
 
     public static string Percent(double fraction) => string.Format(CultureInfo.CurrentCulture, "{0:0.0} %", fraction * 100);

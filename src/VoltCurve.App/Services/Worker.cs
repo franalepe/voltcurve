@@ -71,7 +71,10 @@ public static class WorkerClient
         {
             var (finished, lastError) = await RunOnceAsync(request, progress, ct);
             if (finished is not null && store.Load(finished) is { } done) return done.ToResult();
-            if (ct.IsCancellationRequested || restarts >= WatchdogPolicy.MaxRestarts)
+
+            var recovery = new SessionRecovery(store);
+            var unfinished = recovery.FindUnfinished();
+            if (ct.IsCancellationRequested || restarts >= WatchdogPolicy.MaxRestarts || unfinished is null)
                 throw new InvalidOperationException(string.IsNullOrWhiteSpace(lastError)
                     ? "The test process ended without a result."
                     : $"The test process ended without a result: {lastError}");
@@ -86,8 +89,7 @@ public static class WorkerClient
             {
                 // The worker reconnects on its own; recovery below then reports a failed restore.
             }
-            var recovery = new SessionRecovery(store);
-            var unfinished = recovery.FindUnfinished() ?? throw new InvalidOperationException("No unfinished session to resume.");
+            unfinished = recovery.FindUnfinished() ?? unfinished;
             request = new WorkerRequest(null, recovery.Recover(unfinished, gpu).Session.Id);
         }
     }
@@ -138,10 +140,20 @@ public static class WorkerClient
             {
                 if (string.IsNullOrWhiteSpace(line)) continue;
                 lock (stderrBuilder) stderrBuilder.AppendLine(line);
-                if (lastError is null || line.Contains("Exception", StringComparison.OrdinalIgnoreCase)
-                    || line.Contains("failed", StringComparison.OrdinalIgnoreCase))
+                var trimmed = line.Trim();
+                if (trimmed.StartsWith("at ", StringComparison.Ordinal)
+                    || trimmed.StartsWith("--- ", StringComparison.Ordinal))
+                    continue;
+
+                const string unhandledPrefix = "Unhandled exception. ";
+                if (trimmed.StartsWith(unhandledPrefix, StringComparison.Ordinal))
+                    trimmed = trimmed[unhandledPrefix.Length..];
+
+                if (lastError is null
+                    || trimmed.Contains("Exception:", StringComparison.OrdinalIgnoreCase)
+                    || trimmed.Contains("failed", StringComparison.OrdinalIgnoreCase))
                 {
-                    lastError = line.Trim();
+                    lastError = trimmed;
                 }
             }
         }, CancellationToken.None);

@@ -62,6 +62,7 @@ public enum OptimizationFailure
     None,
     GpuAccessDenied,
     GpuControlError,
+    CurveWriteUnsupported,
     StockUnstable,
     NoUsableAnchors,
     SessionMismatch,

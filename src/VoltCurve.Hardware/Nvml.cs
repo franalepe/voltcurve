@@ -27,6 +27,19 @@ internal static partial class Nvml
     public static bool IsUnsupported(int status) =>
         status is ErrorNotSupported or ErrorNoPermission or ErrorFunctionNotFound;
 
+    /// <summary>Calls an NVML uint getter and returns 0 when the sensor or export is unsupported on this GPU/driver.</summary>
+    public static uint ReadOptionalUInt(Func<uint> getter)
+    {
+        try
+        {
+            return getter();
+        }
+        catch (EntryPointNotFoundException)
+        {
+            return 0;
+        }
+    }
+
     [LibraryImport(Dll)]
     [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
     public static partial int nvmlInit_v2();

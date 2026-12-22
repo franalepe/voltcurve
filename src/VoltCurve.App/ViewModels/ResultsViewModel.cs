@@ -324,8 +324,8 @@ public sealed partial class ResultsViewModel : ObservableObject
         return new ProposalCard(
             group, title, group.IsRecommended,
             Loc.Format("Results_CapText", Fmt.UvAsMv(capUv), Fmt.KhzAsMhz(capKhz)),
-            Fmt.Watts(p.ExpectedPowerW),
-            stockPowerW > 0 ? Loc.Format("Results_PowerVsStock", Fmt.SignedWatts(p.ExpectedPowerW - stockPowerW)) : string.Empty,
+            Fmt.WattsOrPlaceholder(p.ExpectedPowerW, TileViewModel.Placeholder),
+            stockPowerW > 0 && p.ExpectedPowerW > 0 ? Loc.Format("Results_PowerVsStock", Fmt.SignedWatts(p.ExpectedPowerW - stockPowerW)) : string.Empty,
             Fmt.Percent(p.ExpectedRelativePerformance), margin,
             group.Validated, Loc.Get(group.Validated ? "Results_Validated" : "Results_NotValidated"),
             p.CapAnchor.AvgTemperatureC > 0 ? Fmt.Celsius(p.CapAnchor.AvgTemperatureC) : TileViewModel.Placeholder,
@@ -339,7 +339,7 @@ public sealed partial class ResultsViewModel : ObservableObject
     {
         var text = Loc.Format("Results_Summary", Loc.Get("Status_" + r.Status), Fmt.Duration(r.Elapsed), r.Tests.Count);
         if (r.StockReference is { } s)
-            text += " " + Loc.Format("Results_Reference", Fmt.Watts(s.Averages.AvgPowerW), Fmt.Mhz(s.Averages.AvgClockMhz));
+            text += " " + Loc.Format("Results_Reference", Fmt.WattsOrPlaceholder(s.Averages.AvgPowerW, TileViewModel.Placeholder), Fmt.Mhz(s.Averages.AvgClockMhz));
         SummaryText = text;
     }
 
@@ -357,7 +357,7 @@ public sealed partial class ResultsViewModel : ObservableObject
             if (a.Limited) notes.Add(Loc.Get("Results_NoteLimited"));
             Anchors.Add(new AnchorRow(
                 Fmt.UvAsMv(a.VoltageUv), Fmt.KhzAsMhz(a.StockKhz), Fmt.KhzAsMhz(a.MaxStableKhz), Fmt.KhzAsMhz(a.RecommendedKhz),
-                Fmt.Watts(a.AvgPowerW), Fmt.Percent(a.ThroughputRelative),
+                Fmt.WattsOrPlaceholder(a.AvgPowerW, TileViewModel.Placeholder), Fmt.Percent(a.ThroughputRelative),
                 stockPerWatt > 0 ? Fmt.Percent(a.PerfPerWatt / stockPerWatt) : TileViewModel.Placeholder,
                 string.Join(", ", notes)));
         }
@@ -377,8 +377,9 @@ public sealed partial class ResultsViewModel : ObservableObject
         var p = Selected!;
         var e = ProposalBuilder.Estimate(stock, result.Anchors, p.Offsets);
         var stockPowerW = result.StockReference?.Averages.AvgPowerW ?? 0;
-        SelectionText = Loc.Format("Results_Selection", Fmt.UvAsMv(e.CapVoltageUv), Fmt.KhzAsMhz(e.TopKhz), Fmt.Watts(e.PowerW),
-            stockPowerW > 0 ? Loc.Format("Results_PowerVsStock", Fmt.SignedWatts(e.PowerW - stockPowerW)) : TileViewModel.Placeholder,
+        SelectionText = Loc.Format("Results_Selection", Fmt.UvAsMv(e.CapVoltageUv), Fmt.KhzAsMhz(e.TopKhz),
+            Fmt.WattsOrPlaceholder(e.PowerW, TileViewModel.Placeholder),
+            stockPowerW > 0 && e.PowerW > 0 ? Loc.Format("Results_PowerVsStock", Fmt.SignedWatts(e.PowerW - stockPowerW)) : TileViewModel.Placeholder,
             Fmt.Percent(e.RelativePerformance));
         List<ChartSeries> series =
         [
@@ -608,12 +609,15 @@ public sealed partial class ResultsViewModel : ObservableObject
         var stock = result!.Stock;
         var gpu = session.Gpu!;
         var est = ProposalBuilder.Estimate(stock, result.Anchors, proposal.Offsets);
+        var detailTag = est.PowerW > 0 ? Fmt.Watts(est.PowerW) : Fmt.KhzAsMhz(est.TopKhz);
         var suggested = ShiftStep == 0 && Math.Abs(ClockLimitMhz - Peak(stock, card.Proposal.Offsets).Khz / 1000.0) < 1
             ? card.Title
-            : $"{card.Title} ({Fmt.UvAsMv(est.CapVoltageUv)}, {Fmt.Watts(est.PowerW)})";
-        var summary = Loc.Format("Profile_DetailFull",
-            Fmt.UvAsMv(est.CapVoltageUv), Fmt.KhzAsMhz(est.TopKhz),
-            Fmt.Watts(est.PowerW), Fmt.Percent(est.RelativePerformance));
+            : $"{card.Title} ({Fmt.UvAsMv(est.CapVoltageUv)}, {detailTag})";
+        var summary = est.PowerW > 0
+            ? Loc.Format("Profile_DetailFull",
+                Fmt.UvAsMv(est.CapVoltageUv), Fmt.KhzAsMhz(est.TopKhz),
+                Fmt.Watts(est.PowerW), Fmt.Percent(est.RelativePerformance))
+            : Loc.Format("Profile_DetailBasic", Fmt.UvAsMv(est.CapVoltageUv), Fmt.KhzAsMhz(est.TopKhz));
 
         var dialog = new NameProfileDialog(suggested, summary);
         if (await Dialogs.ShowAsync(dialog) != ContentDialogResult.Primary) return;
