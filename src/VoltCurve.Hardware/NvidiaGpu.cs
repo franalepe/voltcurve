@@ -121,11 +121,13 @@ public sealed class NvidiaGpu : IGpuControl
             ThrowIfDisposed();
             var d = _nvmlDevice;
             Nvml.Check(Nvml.nvmlDeviceGetClockInfo(d, Nvml.ClockGraphics, out var gfx), "nvmlDeviceGetClockInfo(graphics)");
-            Nvml.Check(Nvml.nvmlDeviceGetClockInfo(d, Nvml.ClockMemory, out var mem), "nvmlDeviceGetClockInfo(memory)");
-            Nvml.Check(Nvml.nvmlDeviceGetPowerUsage(d, out var powerMw), "nvmlDeviceGetPowerUsage");
-            Nvml.Check(Nvml.nvmlDeviceGetEnforcedPowerLimit(d, out var limitMw), "nvmlDeviceGetEnforcedPowerLimit");
             Nvml.Check(Nvml.nvmlDeviceGetTemperature(d, 0, out var temp), "nvmlDeviceGetTemperature");
             Nvml.Check(Nvml.nvmlDeviceGetUtilizationRates(d, out var util), "nvmlDeviceGetUtilizationRates");
+
+            // Entry-level and laptop GPUs (such as GeForce MX450) often lack power sensors or specific NVML queries.
+            var mem = ReadOptionalNvml(Nvml.nvmlDeviceGetClockInfo(d, Nvml.ClockMemory, out var m), m, "nvmlDeviceGetClockInfo(memory)");
+            var powerMw = ReadOptionalNvml(Nvml.nvmlDeviceGetPowerUsage(d, out var pMw), pMw, "nvmlDeviceGetPowerUsage");
+            var limitMw = ReadOptionalNvml(Nvml.nvmlDeviceGetEnforcedPowerLimit(d, out var lMw), lMw, "nvmlDeviceGetEnforcedPowerLimit");
             var reasons = Nvml.GetClockEventReasons(d);
             var voltageUv = _api.GetCoreVoltageUv(_gpu);
 
@@ -134,6 +136,14 @@ public sealed class NvidiaGpu : IGpuControl
                 powerMw / 1000.0, limitMw / 1000.0, (int)temp,
                 (int)util.Gpu, (ClockLimitReasons)reasons);
         }
+    }
+
+    private static uint ReadOptionalNvml(int status, uint value, string function)
+    {
+        if (status == Nvml.ErrorSuccess) return value;
+        if (Nvml.IsUnsupported(status)) return 0;
+        Nvml.Check(status, function);
+        return 0;
     }
 
     /// <summary>Shuts NVML down; NVAPI stays loaded for the process lifetime.</summary>

@@ -1,0 +1,91 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build Release
+        run: dotnet build VoltCurve.slnx --configuration Release
+
+      - name: Test (non-GPU)
+        run: dotnet test VoltCurve.slnx --configuration Release --no-build --filter "Category!=Gpu"
+
+      - name: Package portable zip
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $rel = Resolve-Path 'src\VoltCurve.App\bin\x64\Release\net10.0-windows10.0.26100.0\win-x64'
+          New-Item -ItemType Directory -Force -Path 'dist' | Out-Null
+          $zipPath = Join-Path (Resolve-Path 'dist') 'VoltCurve-win-x64.zip'
+          if (Test-Path $zipPath) { Remove-Item $zipPath -Force }
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $zip = [System.IO.Compression.ZipFile]::Open($zipPath, 'Create')
+          try {
+            Get-ChildItem -Path $rel -Recurse -File | Where-Object { $_.Extension -ne '.pdb' } | ForEach-Object {
+              $relative = $_.FullName.Substring($rel.Path.Length + 1)
+              $entryName = ('VoltCurve/' + $relative.Replace('\', '/'))
+              [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $_.FullName, $entryName, 'Optimal') | Out-Null
+            }
+          } finally {
+            $zip.Dispose()
+          }
+          Write-Host "Created $zipPath ($((Get-Item $zipPath).Length / 1MB) MB)"
+
+      - name: Install Inno Setup and build installer
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          choco install innosetup --no-progress -y
+          $iscc = 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe'
+          if (-not (Test-Path $iscc)) {
+            $iscc = 'C:\Program Files\Inno Setup 6\ISCC.exe'
+          }
+          $tag = '${{ github.ref_name }}'
+          $version = if ($tag -match '^v(.+)$') { $matches[1] } else { '0.2.1' }
+          & $iscc "/DMyAppVersion=$version" 'tools\installer\VoltCurve.iss'
+          if ($LASTEXITCODE -ne 0) { throw "ISCC failed with exit code $LASTEXITCODE" }
+          Get-ChildItem 'dist' | Format-Table Name, Length
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $tag = '${{ github.ref_name }}'
+          $setup = "dist\VoltCurve-Setup-$tag.exe"
+          $zip = 'dist\VoltCurve-win-x64.zip'
+          $notesFile = Join-Path $env:TEMP 'voltcurve-release-notes.md'
+          $lines = @(
+            "## VoltCurve $tag (Windows x64)",
+            '',
+            '### Correcciones en esta versión',
+            '- **Compatibilidad mejorada con GPUs móviles / MX (ej. GeForce MX450):** los sensores opcionales de NVML/NVAPI que no existen en el hardware (`powerUsage`, `enforcedPowerLimit`, `clockEventReasons`, `memoryClock`, `coreVoltageUv`) ya no rompen la telemetría ni abortan el test; ahora degradan a `--`.',
+            '- **Calibración DX12 más suave:** inicia en 32 iteraciones para evitar picos/TDR en el primer probe de GPUs pequeñas (2 GB VRAM).',
+            '- **Diagnóstico real del worker:** guarda `stderr` en `%LOCALAPPDATA%\VoltCurve\worker.log` y muestra el error exacto si el proceso de prueba falla.',
+            '- **Mensajes claros ante bloqueo VBIOS (`NVAPI -104`).**',
+            '',
+            '### Descarga (no requiere instalar .NET)',
+            "- **Instalador recomendado (``VoltCurve-Setup-$tag.exe``):** instalación en 1 clic con opción para icono en el Escritorio y desinstalador.",
+            '- **Portable (`VoltCurve-win-x64.zip`):** carpeta `VoltCurve/` lista para descomprimir y abrir `VoltCurve.App.exe` como Administrador.',
+            '',
+            '> **Solo GPUs NVIDIA (Windows 10/11 x64).** No compatible con AMD.'
+          )
+          Set-Content -Path $notesFile -Value ($lines -join "`n") -Encoding UTF8
+          gh release create $tag $setup $zip --title "VoltCurve $tag" --notes-file $notesFile
+          if ($LASTEXITCODE -ne 0) { throw "gh release create failed with exit code $LASTEXITCODE" }

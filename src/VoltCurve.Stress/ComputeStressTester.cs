@@ -320,8 +320,8 @@ public sealed class ComputeStressTester : IStressTester
     {
         var device = _device!;
 
-        // Find an iteration count whose dispatch takes about the target time.
-        int iterations = 128;
+        // Start gentle (32 iterations) so small mobile GPUs (e.g. MX450) never hit TDR during the first probe.
+        int iterations = 16;
         TimeSpan time;
         do
         {

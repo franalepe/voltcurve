@@ -26,7 +26,7 @@ Optimizador automático de undervolt para tarjetas gráficas **NVIDIA** en Windo
 En la sección [**Releases**](https://github.com/franalepe/voltcurve/releases) tienes dos formatos (ninguno requiere instalar .NET):
 
 ### Opción 1: Instalador (recomendado)
-1. Descarga **`VoltCurve-Setup-v0.2.0.exe`**.
+1. Descarga **`VoltCurve-Setup-v0.2.1.exe`** (o la versión más reciente en Releases).
 2. Ejecútalo, elige si quieres crear el icono en el Escritorio y completa la instalación.
 3. Abre **VoltCurve** (acepta el permiso de Administrador cuando Windows lo solicite).
 

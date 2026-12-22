@@ -18,6 +18,14 @@ internal static partial class Nvml
 
     public const uint ClockGraphics = 0;
     public const uint ClockMemory = 2;
+    public const int ErrorSuccess = 0;
+    public const int ErrorNotSupported = 3;
+    public const int ErrorNoPermission = 4;
+    public const int ErrorFunctionNotFound = 17;
+
+    /// <summary>True when NVML reports that this GPU or driver does not expose the requested sensor.</summary>
+    public static bool IsUnsupported(int status) =>
+        status is ErrorNotSupported or ErrorNoPermission or ErrorFunctionNotFound;
 
     [LibraryImport(Dll)]
     [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
@@ -70,19 +78,30 @@ internal static partial class Nvml
             throw new GpuControlException($"{function} failed with NVML status {status}.", status);
     }
 
-    /// <summary>Reads the clock limit reasons, using the pre-rename export on older drivers.</summary>
+    /// <summary>Reads the clock limit reasons, using the pre-rename export on older drivers, or 0 if unsupported.</summary>
     public static ulong GetClockEventReasons(nint device)
     {
+        int status;
         ulong reasons;
         try
         {
-            Check(nvmlDeviceGetCurrentClocksEventReasons(device, out reasons), "nvmlDeviceGetCurrentClocksEventReasons");
+            status = nvmlDeviceGetCurrentClocksEventReasons(device, out reasons);
         }
         catch (EntryPointNotFoundException)
         {
-            Check(nvmlDeviceGetCurrentClocksThrottleReasons(device, out reasons),
-                "nvmlDeviceGetCurrentClocksThrottleReasons");
+            try
+            {
+                status = nvmlDeviceGetCurrentClocksThrottleReasons(device, out reasons);
+            }
+            catch (EntryPointNotFoundException)
+            {
+                return 0;
+            }
         }
-        return reasons;
+
+        if (status == ErrorSuccess) return reasons;
+        if (IsUnsupported(status)) return 0;
+        Check(status, "nvmlDeviceGetCurrentClocksEventReasons");
+        return 0;
     }
 }

@@ -34,11 +34,11 @@ public sealed class TelemetryTiles
     /// <summary>Shows one telemetry sample.</summary>
     public void Update(Telemetry t)
     {
-        Clock.Value = Fmt.Mhz(t.GraphicsClockMhz);
-        Clock.Detail = Loc.Format("Tile_MemoryDetail", Fmt.Mhz(t.MemoryClockMhz));
-        Voltage.Value = Fmt.UvAsMv(t.VoltageUv);
-        Power.Value = Fmt.Watts(t.PowerW);
-        Power.Detail = Loc.Format("Tile_PowerLimitDetail", Fmt.Watts(t.PowerLimitW));
+        Clock.Value = t.GraphicsClockMhz > 0 ? Fmt.Mhz(t.GraphicsClockMhz) : TileViewModel.Placeholder;
+        Clock.Detail = t.MemoryClockMhz > 0 ? Loc.Format("Tile_MemoryDetail", Fmt.Mhz(t.MemoryClockMhz)) : string.Empty;
+        Voltage.Value = t.VoltageUv > 0 ? Fmt.UvAsMv(t.VoltageUv) : TileViewModel.Placeholder;
+        Power.Value = t.PowerW > 0 ? Fmt.Watts(t.PowerW) : TileViewModel.Placeholder;
+        Power.Detail = t.PowerLimitW > 0 ? Loc.Format("Tile_PowerLimitDetail", Fmt.Watts(t.PowerLimitW)) : string.Empty;
         Temperature.Value = Fmt.Celsius(t.TemperatureC);
         Utilization.Value = string.Format(System.Globalization.CultureInfo.CurrentCulture, "{0} %", t.UtilizationPercent);
         var reasons = Fmt.LimitReasonNames(t.LimitReasons);

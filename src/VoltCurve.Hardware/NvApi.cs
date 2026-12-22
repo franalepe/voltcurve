@@ -82,6 +82,9 @@ internal sealed unsafe partial class NvApi
         if (status == -137)
             throw new GpuAccessDeniedException(
                 $"{function} failed with NVAPI status -137 (invalid user privilege); run as administrator.");
+        if (status == -104)
+            throw new GpuControlException(
+                $"{function} failed with NVAPI status -104 (not supported by this GPU or laptop VBIOS).", status);
         throw new GpuControlException($"{function} failed with NVAPI status {status}.", status);
     }
 
@@ -159,12 +162,17 @@ internal sealed unsafe partial class NvApi
         fixed (byte* p = control) Check(_vfSetControl(gpu, p), "ClkVfPointsSetControl");
     }
 
-    /// <summary>Returns the current core voltage in µV from ClientVoltRailsGetStatus.</summary>
+    /// <summary>Returns the current core voltage in µV from ClientVoltRailsGetStatus, or 0 if unsupported by this GPU.</summary>
     public int GetCoreVoltageUv(nint gpu)
     {
         var buffer = VfLayout.CreateBuffer(VfLayout.VoltRailsSize);
-        fixed (byte* p = buffer) Check(_voltRailsGetStatus(gpu, p), "ClientVoltRailsGetStatus");
-        return VfLayout.DecodeVoltageUv(buffer);
+        int status;
+        fixed (byte* p = buffer) status = _voltRailsGetStatus(gpu, p);
+        if (status == 0) return VfLayout.DecodeVoltageUv(buffer);
+        // Some entry-level/laptop GPUs (e.g. MX-series) do not expose voltage rails status.
+        if (status is -104 or -9) return 0;
+        Check(status, "ClientVoltRailsGetStatus");
+        return 0;
     }
 
     private static nint Query(uint id, string name)

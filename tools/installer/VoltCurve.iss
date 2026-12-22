@@ -1,5 +1,7 @@
 #define MyAppName "VoltCurve"
-#define MyAppVersion "0.2.0"
+#ifndef MyAppVersion
+#define MyAppVersion "0.2.1"
+#endif
 #define MyAppPublisher "franalepe"
 #define MyAppURL "https://github.com/franalepe/voltcurve"
 #define MyAppExeName "VoltCurve.App.exe"

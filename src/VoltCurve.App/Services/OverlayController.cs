@@ -197,7 +197,13 @@ public sealed class OverlayController : IDisposable
                 lastCpuPercent = cpu;
 
                 return t is { } s
-                    ? new OverlaySnapshot(fps, s.TemperatureC, s.PowerW, s.GraphicsClockMhz, (int)Math.Round(s.VoltageUv / 1000.0), cpu)
+                    ? new OverlaySnapshot(
+                        fps,
+                        s.TemperatureC > 0 ? s.TemperatureC : null,
+                        s.PowerW > 0 ? s.PowerW : null,
+                        s.GraphicsClockMhz > 0 ? s.GraphicsClockMhz : null,
+                        s.VoltageUv > 0 ? (int)Math.Round(s.VoltageUv / 1000.0) : null,
+                        cpu)
                     : new OverlaySnapshot(fps, null, null, null, null, cpu);
             });
 
